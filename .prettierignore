@@ -1,0 +1,11 @@
+.git/
+.venv/
+node_modules/
+templates/
+backups/
+local/
+staticfiles/
+*.svg
+*.drawio
+*.dump
+package-lock.json

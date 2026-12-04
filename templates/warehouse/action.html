@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <a class="back-link"
+     href="{% url 'warehouse:pallet_detail' pallet.pk %}">← До палети №{{ pallet.number }}</a>
+  <header class="page-heading">
+    <div>
+      <div class="eyebrow">ПІДТВЕРДЖЕННЯ ДІЇ</div>
+      <h1>{{ title }}</h1>
+      <p>Палета №{{ pallet.number }} · {{ pallet.decor }} · {{ pallet.sheet_count }} аркушів</p>
+    </div>
+  </header>
+  <section class="panel padded action-panel">
+    {% if action == "confirm-lab" %}<p>Перевірте всі внесені результати. Ця дія підтверджує завершення аналізів і не підтверджує фізичну бірку.</p><dl class="data-grid">{% for name, value, unit in lab_values %}<div><dt>{{ name }}</dt><dd>{{ value|default_if_none:"Не внесено" }} <small>{{ unit }}</small></dd></div>{% endfor %}</dl>
+{% elif action == "confirm-label" %}<div class="notice notice-info">Підтверджуйте тільки після перевірки, що актуальна фізична бірка вже є на палеті. Відкриття друку саме по собі не є підтвердженням.</div><p><a class="text-link"
+                                                                                                                                                                                                                   href="{% url 'warehouse:pallet_label' pallet.pk %}"
+                                                                                                                                                                                                                   target="_blank"
+                                                                                                                                                                                                                   rel="noopener">Перевірити макет бірки ↗</a></p>
+{% elif action == "delete" %}<div class="notice notice-error">Чернетку буде видалено. Прийняті палети, складська історія та палети з будь-якими заявками не видаляються.</div>
+{% elif action == "receive" %}<p>Підтвердіть фактичне приймання цілої палети в тимчасову зону. Система повторно перевірить аналізи та актуальність бірки.</p>
+{% elif action == "move" %}<p>Поточне місце: <strong>{{ pallet.location }}</strong>. Оберіть фактичне нове місце. Одне адресне палетомісце вміщує одну палету.</p>
+{% elif action == "flip" %}<p>Зафіксуйте фактично виконаний переворот палети «низ». Місце та складські залишки не зміняться.</p>
+{% elif action == "issue" %}<div class="notice notice-info">Видається вся палета: {{ pallet.sheet_count }} аркушів. Окрема видача дозволена лише за відсутності відкритої електронної заявки.</div><p>Можна видати палету безпосередньо з тимчасової зони після приймання.</p>
+{% elif action == "request" %}<p>Заявка резервує одну палету на складі для видачі на обрану лінію. Її виконує водій автонавантажувача.</p>{% endif %}
+<form method="post" class="stack-form">
+  {% csrf_token %}
+  {% include "warehouse/form_errors.html" %}
+  {% for field in form.visible_fields %}
+    {% include "warehouse/field.html" %}
+  {% endfor %}
+  <div class="form-footer"><a class="button" href="{% url 'warehouse:pallet_detail' pallet.pk %}">Повернутися</a><button class="button {% if action == 'delete' %}button-danger{% else %}button-primary{% endif %}"
+                                                                                                                         type="submit">{{ button }}</button></div>
+</form>
+</section>
+{% endblock %}

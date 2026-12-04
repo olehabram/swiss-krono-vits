@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Редагування №{{ pallet.number }}{% else %}Нова палета{% endif %}{% endblock %}
+{% block content %}
+  <a class="back-link"
+     href="{% if editing %}{% url 'warehouse:pallet_detail' pallet.pk %}{% else %}{% url 'warehouse:pallet_list' %}{% endif %}">← {% if editing %}До картки палети{% else %}До реєстру палет{% endif %}</a>
+  <header class="page-heading"><div><div class="eyebrow">РОБОЧЕ МІСЦЕ ЛАБОРАНТА</div><h1>{% if editing %}Редагування палети №{{ pallet.number }}{% else %}Нова палета{% endif %}</h1><p>Поля з <span class="required">*</span> обов’язкові для чернетки. Решту можна доповнити до приймання.</p></div></header>
+  <form method="post" class="edit-form">
+    {% csrf_token %}
+    {% include "warehouse/form_errors.html" %}
+    <section class="panel form-section"><div class="form-section-heading"><span class="step-number">01</span><div><h2>Ідентифікація палети</h2><p>Номер, папір та фактична кількість аркушів.</p></div></div><div class="form-grid">{% for field in form.identity_fields %}{% include "warehouse/field.html" %}{% endfor %}</div></section>
+    <section class="panel form-section"><div class="form-section-heading"><span class="step-number">02</span><div><h2>Виробничі характеристики</h2><p>Укажіть відомі значення з виробничої лінії.</p></div></div><div class="form-grid">{% for field in form.production_fields %}{% include "warehouse/field.html" %}{% endfor %}</div></section>
+    <section class="panel form-section"><div class="form-section-heading"><span class="step-number">03</span><div><h2>Лабораторні результати</h2><p>Готові значення без автоматичних розрахунків чи оцінки якості.</p></div></div><div class="notice notice-info">Якщо одиницю не погоджено, залиште «Не уточнено». Внесення результатів не підтверджує аналізи автоматично.</div><div class="form-grid">{% for field in form.analysis_fields %}{% include "warehouse/field.html" %}{% endfor %}</div></section>
+    {% if editing %}<div class="notice notice-info">Зміна надрукованих даних скидає підтвердження бірки. Зміна аналізів скидає також підтвердження аналізів.</div>{% endif %}
+    <div class="form-footer"><a class="button"
+                                href="{% if editing %}{% url 'warehouse:pallet_detail' pallet.pk %}{% else %}{% url 'warehouse:pallet_list' %}{% endif %}">Скасувати</a><button class="button button-primary" type="submit">{% if editing %}Зберегти зміни{% else %}Створити чернетку{% endif %}</button></div>
+  </form>
+{% endblock %}

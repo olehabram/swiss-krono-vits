@@ -1,0 +1,9 @@
+{% if form.non_field_errors %}
+  <div class="notice notice-error" role="alert">
+    {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+  </div>
+{% endif %}
+{% for hidden in form.hidden_fields %}
+  {{ hidden }}
+  {% for error in hidden.errors %}<div class="notice notice-error">{{ error }} Оновіть сторінку.</div>{% endfor %}
+{% endfor %}

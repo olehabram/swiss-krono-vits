@@ -1,0 +1,14 @@
+{
+  "name": "swiss-krono-vits",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local development formatting tools only",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "prettier": "3.9.10"
+  }
+}

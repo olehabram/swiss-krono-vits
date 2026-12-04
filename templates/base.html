@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>{% block title %}Облік складу{% endblock %} · Swiss Krono</title>
+    <link rel="stylesheet" href="{% static 'warehouse/app.css' %}">
+    <script src="{% static 'warehouse/app.js' %}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">До основного вмісту</a>
+    {% if user.is_authenticated %}
+      <aside class="sidebar" aria-label="Основна навігація">
+        <a class="brand" href="{% url 'warehouse:pallet_list' %}">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span>SWISS KRONO<small>СКЛАДСЬКИЙ ОБЛІК</small></span>
+        </a>
+        <div class="workspace-label">РОБОЧИЙ ПРОСТІР</div>
+        <nav class="nav-list">
+          <a href="{% url 'warehouse:pallet_list' %}"
+             class="{% if nav == 'pallets' %}active{% endif %}">
+            <span aria-hidden="true">▦</span> Палети
+          </a>
+          <a href="{% url 'warehouse:stock_list' %}"
+             class="{% if nav == 'stock' %}active{% endif %}">
+            <span aria-hidden="true">▤</span> Залишки на складі
+          </a>
+          <a href="{% url 'warehouse:request_list' %}"
+             class="{% if nav == 'requests' %}active{% endif %}">
+            <span aria-hidden="true">↗</span> Заявки на видачу
+          </a>
+          <a href="{% url 'warehouse:history' %}"
+             class="{% if nav == 'history' %}active{% endif %}">
+            <span aria-hidden="true">◷</span> Історія операцій
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="live-dot" aria-hidden="true"></span> Один склад · три лінії
+          <small>Навчальна система
+            <br>
+          обліку декоративного паперу</small>
+        </div>
+      </aside>
+      <div class="app-shell">
+        <header class="topbar">
+          <div class="topbar-location"><span class="tiny-square"></span> Склад декоративного паперу</div>
+          <div class="account">
+            <span class="avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+            <div><strong>{{ user.get_full_name|default:user.username }}</strong><small>{{ role_label }}</small></div>
+            <form action="{% url 'logout' %}" method="post">
+              {% csrf_token %}
+              <button class="logout"
+                      type="submit"
+                      aria-label="Вийти з облікового запису">Вийти</button>
+            </form>
+          </div>
+        </header>
+    {% endif %}
+    <main id="main"
+          class="{% if user.is_authenticated %}main-content{% else %}public-content{% endif %}">
+      {% if messages %}
+        <div class="messages" aria-live="polite">
+          {% for message in messages %}<div class="notice notice-{{ message.tags }}">{{ message }}</div>{% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    {% if user.is_authenticated %}</div>{% endif %}
+  </body>
+</html>
