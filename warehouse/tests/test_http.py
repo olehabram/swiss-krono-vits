@@ -183,3 +183,27 @@ class HttpAcceptanceTests(TestCase):
         self.assertTrue(response.context["form"].non_field_errors())
         pallet.refresh_from_db()
         self.assertEqual(pallet.state, "stock")
+
+    def test_partial_request_fulfillment_post_leaves_request_and_pallet_unchanged(self):
+        pallet = self.draft()
+        services.confirm_lab(self.users["lab"], pallet.pk, pallet.revision)
+        services.confirm_label(self.users["lab"], pallet.pk, pallet.revision)
+        services.receive_pallet(self.users["driver"], pallet.pk)
+        services.move_pallet(self.users["driver"], pallet.pk, self.slot.pk)
+        issue_request = services.create_request(self.users["operator"], pallet.pk, self.line.pk)
+        self.client.force_login(self.users["driver"])
+        response = self.client.post(
+            reverse("warehouse:request_action", args=[issue_request.pk, "fulfill"]),
+            {"sheet_count": 1},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context["form"].non_field_errors())
+        pallet.refresh_from_db()
+        issue_request.refresh_from_db()
+        self.assertEqual(pallet.state, "stock")
+        self.assertEqual(pallet.location_id, self.slot.pk)
+        self.assertEqual(pallet.slot_id, self.slot.pk)
+        self.assertEqual(pallet.sheet_count, 400)
+        self.assertEqual(issue_request.status, "new")
+        self.assertIsNone(issue_request.closed_at)
+        self.assertEqual(pallet.operations.count(), 2)

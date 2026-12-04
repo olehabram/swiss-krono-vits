@@ -1,5 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Історія операцій{% endblock %}
+{% block title %}
+  Історія операцій
+{% endblock %}
 {% block content %}
   <header class="page-heading">
     <div>
@@ -8,6 +10,61 @@
       <p>Збережені приймання, розміщення, переміщення, перевороти та видачі.</p>
     </div>
   </header>
-  <section class="panel"><div class="section-title"><h2>Журнал складу</h2><span class="muted">{{ page_obj.paginator.count }} записів</span></div>{% if page_obj.object_list %}<div class="table-scroll"><table><thead><tr><th>Дата / виконавець</th><th>Палета</th><th>Операція</th><th>Звідки → куди</th><th>Примітка</th></tr></thead><tbody>{% for operation in page_obj %}<tr><td>{{ operation.occurred_at|date:"d.m.Y H:i" }}<small>{{ operation.actor.get_full_name|default:operation.actor.username }}</small></td><td><a class="pallet-number"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 href="{% url 'warehouse:pallet_detail' operation.pallet_id %}">№{{ operation.pallet.number }}</a></td><td>{{ operation.get_kind_display }}</td><td>{{ operation.from_location|default:"Не зареєстровано на складі" }}<small>→ {{ operation.to_location|default:"Не зареєстровано на складі" }}</small></td><td class="note-cell">{{ operation.note|default:"–" }}{% if operation.request_id %}<small>Заявка №{{ operation.request_id }}</small>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><div class="empty-icon" aria-hidden="true">◷</div><h3>Історія ще порожня</h3><p>Після першої складської операції тут з’явиться запис із виконавцем і часом.</p></div>{% endif %}{% include "warehouse/pagination.html" %}</section>
+  <section class="panel">
+    <div class="section-title">
+      <h2>Журнал складу</h2>
+      <span class="muted">{{ page_obj.paginator.count }} записів</span>
+    </div>
+    {% if page_obj.object_list %}
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата / виконавець</th>
+              <th>Палета</th>
+              <th>Операція</th>
+              <th>Звідки → куди</th>
+              <th>Примітка</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for operation in page_obj %}
+              <tr>
+                <td>
+                  {{ operation.occurred_at|date:"d.m.Y H:i" }}
+                  <small>
+                    {{ operation.actor.get_full_name|default:operation.actor.username }}
+                  </small>
+                </td>
+                <td>
+                  <a class="pallet-number"
+                     href="{% url 'warehouse:pallet_detail' operation.pallet_id %}">
+                    №{{ operation.pallet.number }}
+                  </a>
+                </td>
+                <td>{{ operation.get_kind_display }}</td>
+                <td>
+                  {{ operation.from_location|default:"Не зареєстровано на складі" }}
+                  <small>→ {{ operation.to_location|default:"Не зареєстровано на складі" }}</small>
+                </td>
+                <td class="note-cell">
+                  {{ operation.note|default:"–" }}
+                  {% if operation.request_id %}
+                    <small>Заявка №{{ operation.request_id }}</small>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">◷</div>
+        <h3>Історія ще порожня</h3>
+        <p>Після першої складської операції тут з’явиться запис із виконавцем і часом.</p>
+      </div>
+    {% endif %}
+    {% include "warehouse/pagination.html" %}
+  </section>
 {% endblock %}

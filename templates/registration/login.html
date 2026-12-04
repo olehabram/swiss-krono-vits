@@ -1,9 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Вхід{% endblock %}
+{% block title %}
+  Вхід
+{% endblock %}
 {% block content %}
   <div class="login-layout">
     <section class="login-story">
-      <div class="brand brand-light"><span class="brand-mark">K</span><span>SWISS KRONO<small>СКЛАДСЬКИЙ ОБЛІК</small></span></div>
+      <div class="brand brand-light">
+        <span class="brand-mark">K</span>
+        <span>
+          SWISS KRONO
+          <small>СКЛАДСЬКИЙ ОБЛІК</small>
+        </span>
+      </div>
       <div class="login-intro">
         <span class="eyebrow">ВІД КАРТКИ ДО ВИДАЧІ</span>
         <h1>
@@ -14,9 +22,17 @@
         <p>Картки, лабораторні дані та складські операції в одному робочому просторі.</p>
         <div class="warehouse-graphic" aria-hidden="true">
           <div class="rack">
-            <i></i><i></i><i></i><i></i><i></i><i></i>
+            <i>≡</i>
+            <i>≡</i>
+            <i>≡</i>
+            <i>≡</i>
+            <i>≡</i>
+            <i>≡</i>
           </div>
-          <div class="rack-label">10B <span>4420</span></div>
+          <div class="rack-label">
+            10B
+            <span>4420</span>
+          </div>
         </div>
       </div>
       <small>Навчальний проєкт · Декоративний папір</small>
@@ -33,10 +49,14 @@
             {% include "warehouse/field.html" %}
           {% endfor %}
           <input type="hidden" name="next" value="{{ next }}">
-          <button class="button button-primary button-wide"
-                  type="submit">Увійти в систему <span aria-hidden="true">→</span></button>
+          <button class="button button-primary button-wide" type="submit">
+            Увійти в систему
+            <span aria-hidden="true">→</span>
+          </button>
         </form>
-        <p class="login-help">Потрібен доступ? Зверніться до відповідального за облікові записи.</p>
+        <p class="login-help">
+          Потрібен доступ? Зверніться до відповідального за облікові записи.
+        </p>
       </div>
     </section>
   </div>

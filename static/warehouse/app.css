@@ -55,6 +55,7 @@ p {
   margin: 0;
 }
 h1 {
+  overflow-wrap: anywhere;
   font-size: 32px;
   line-height: 1.25;
   letter-spacing: -1px;
@@ -1019,6 +1020,10 @@ td small {
 }
 .rack i {
   display: block;
+  text-align: center;
+  color: #84919c;
+  font-style: normal;
+  font-size: 20px;
   border: 1px solid #65727c;
   height: 35px;
   background: #35434d;
@@ -1109,6 +1114,7 @@ td small {
   letter-spacing: 2px;
 }
 .label-identity h2 {
+  overflow-wrap: anywhere;
   font-size: 60px;
   font-weight: 700;
   line-height: 1.1;
@@ -1145,6 +1151,9 @@ td small {
   border: 1px solid #68727a;
   font-size: 12px;
   color: #17232b;
+}
+.label-table tbody tr:last-child td {
+  border-bottom: 1px solid #68727a;
 }
 .label-production {
   font-size: 12px;

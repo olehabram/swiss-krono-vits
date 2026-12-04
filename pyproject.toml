@@ -16,4 +16,3 @@ max_line_length = 100
 format_css = false
 format_js = false
 ignore = "H006,H030,H031"
-

@@ -10,6 +10,7 @@ from django.core.paginator import Paginator
 from django.db.models import Count, Sum
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 
 from . import rules, services
@@ -78,6 +79,7 @@ def _pallet_list(request, stock_only=False):
             "positions": Pallet.Position.choices,
             "querystring": query.urlencode(),
             "nav": "stock" if stock_only else "pallets",
+            "reset_url": reverse("warehouse:stock_list" if stock_only else "warehouse:pallet_list"),
         },
     )
 
@@ -141,7 +143,14 @@ def pallet_create(request):
             messages.success(request, f"Чернетку палети №{pallet.number} створено.")
             return redirect("warehouse:pallet_detail", pk=pallet.pk)
     return render(
-        request, "warehouse/pallet_form.html", {"form": form, "nav": "pallets", "editing": False}
+        request,
+        "warehouse/pallet_form.html",
+        {
+            "form": form,
+            "nav": "pallets",
+            "editing": False,
+            "return_url": reverse("warehouse:pallet_list"),
+        },
     )
 
 
@@ -169,7 +178,13 @@ def pallet_edit(request, pk):
     return render(
         request,
         "warehouse/pallet_form.html",
-        {"form": form, "pallet": pallet, "nav": "pallets", "editing": True},
+        {
+            "form": form,
+            "pallet": pallet,
+            "nav": "pallets",
+            "editing": True,
+            "return_url": reverse("warehouse:pallet_detail", args=[pk]),
+        },
     )
 
 
@@ -244,6 +259,7 @@ def pallet_action(request, pk, action):
             "action": action,
             "title": title,
             "button": button,
+            "button_variant": "button-danger" if action == "delete" else "button-primary",
             "nav": "pallets",
             "lab_values": pallet.lab_values,
         },
@@ -300,7 +316,13 @@ def request_action(request, pk, action):
     if request.method == "POST" and form.is_valid():
         try:
             if action == "fulfill":
-                services.fulfill_request(request.user, pk)
+                services.fulfill_request(
+                    request.user,
+                    pk,
+                    sheet_count=request.POST.get("sheet_count")
+                    if "sheet_count" in request.POST
+                    else None,
+                )
             else:
                 services.cancel_request(request.user, pk)
         except ValidationError as error:

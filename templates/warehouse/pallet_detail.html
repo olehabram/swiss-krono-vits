@@ -1,35 +1,384 @@
 {% extends "base.html" %}
-{% block title %}Палета №{{ pallet.number }}{% endblock %}
+{% block title %}
+  Палета №{{ pallet.number }}
+{% endblock %}
 {% block content %}
   <a class="back-link" href="{% url 'warehouse:pallet_list' %}">← До реєстру палет</a>
-  <header class="page-heading"><div><div class="eyebrow">КАРТКА ПАЛЕТИ{% if pallet.is_demo %} · НАВЧАЛЬНІ ДАНІ{% endif %}</div><h1>Палета №{{ pallet.number }} <span class="badge badge-{{ pallet.state }}">{{ pallet.get_state_display }}</span></h1><p>{{ pallet.decor }} · {{ pallet.get_position_display }} · {{ pallet.sheet_count }} аркушів</p></div><div class="button-group">{% if is_lab %}<a class="button" href="{% url 'warehouse:pallet_label' pallet.pk %}">Перегляд і друк бірки</a>{% if not pallet.accepted_at %}<a class="button button-primary"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      href="{% url 'warehouse:pallet_edit' pallet.pk %}">Редагувати</a>{% endif %}{% endif %}</div></header>
+  <header class="page-heading">
+    <div>
+      <div class="eyebrow">
+        КАРТКА ПАЛЕТИ
+        {% if pallet.is_demo %}
+          · НАВЧАЛЬНІ ДАНІ
+        {% endif %}
+      </div>
+      <h1>
+        Палета №{{ pallet.number }}
+        <span class="badge badge-{{ pallet.state }}">{{ pallet.get_state_display }}</span>
+      </h1>
+      <p>
+        {{ pallet.decor }} · {{ pallet.get_position_display }} · {{ pallet.sheet_count }} аркушів
+      </p>
+    </div>
+    <div class="button-group">
+      {% if is_lab %}
+        <a class="button" href="{% url 'warehouse:pallet_label' pallet.pk %}">
+          Перегляд і друк бірки
+        </a>
+        {% if not pallet.accepted_at %}
+          <a class="button button-primary"
+             href="{% url 'warehouse:pallet_edit' pallet.pk %}">Редагувати</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  </header>
   <div class="detail-layout">
     <div class="detail-main">
-      <section class="panel padded"><div class="section-title plain"><h2>Поточне місце</h2><span class="subtle-label">ФАКТИЧНЕ РОЗТАШУВАННЯ</span></div><div class="location-feature"><span class="location-icon" aria-hidden="true">⌖</span><div><strong>{{ pallet.location|default:"Ще не прийнята на склад" }}</strong><p>{% if pallet.state == "stock" %}Входить до складських залишків{% elif pallet.state == "issued" %}Видана цілою палетою · у залишках не враховується{% else %}Підготовка до першого приймання{% endif %}</p></div></div>{% if pallet.accepted_at %}<p class="muted">Перше приймання: {{ pallet.accepted_at|date:"d.m.Y H:i" }}</p>{% endif %}</section>
-      <section class="panel padded"><div class="section-title plain"><h2>Виробничі дані</h2>{% if pallet.accepted_at %}<span class="subtle-label">ЗАФІКСОВАНО ПІСЛЯ ПРИЙМАННЯ</span>{% endif %}</div><dl class="data-grid"><div><dt>Номер палети</dt><dd>{{ pallet.number }}</dd></div><div><dt>Папір / декор</dt><dd>{{ pallet.decor }}</dd></div><div><dt>Верх / низ</dt><dd>{{ pallet.get_position_display }}</dd></div><div><dt>Фактична кількість аркушів</dt><dd>{{ pallet.sheet_count }}</dd></div><div><dt>Граматура</dt><dd>{{ pallet.grammage|default_if_none:"Не внесено" }} <small>{{ pallet.grammage_unit }}</small></dd></div><div><dt>Швидкість лінії</dt><dd>{{ pallet.line_speed|default_if_none:"Не внесено" }} <small>{{ pallet.line_speed_unit }}</small></dd></div><div class="span-full"><dt>Оператор виробничої лінії</dt><dd>{{ pallet.production_operator|default:"Не внесено" }}</dd></div></dl></section>
-      <section class="panel padded"><div class="section-title plain"><h2>Лабораторні дані</h2><span class="badge {% if lab_current %}badge-ready{% else %}badge-draft{% endif %}">{% if lab_current %}Підтверджено{% else %}Потребує підтвердження{% endif %}</span></div><dl class="data-grid">{% for name, value, unit in pallet.lab_values %}<div><dt>{{ name }}</dt><dd>{{ value|default_if_none:"Не внесено" }} <small>{{ unit }}</small></dd></div>{% endfor %}</dl><p class="footnote">Комплектність аналізів не означає автоматичний висновок про якість паперу.</p>{% if lab_current %}<div class="confirmation-meta">Підтвердив: {{ pallet.lab_confirmed_by.get_full_name|default:pallet.lab_confirmed_by.username }} · {{ pallet.lab_confirmed_at|date:"d.m.Y H:i" }}</div>{% endif %}</section>
-      <section class="panel"><div class="section-title"><h2>Історія складських операцій</h2><span class="muted">{{ operations|length }} записів</span></div>{% if operations %}<ol class="timeline">{% for operation in operations %}<li><span class="timeline-dot"></span><div class="timeline-heading"><strong>{{ operation.get_kind_display }}</strong><time>{{ operation.occurred_at|date:"d.m.Y H:i" }}</time></div><p>{{ operation.from_location|default:"Не зареєстровано на складі" }} <span aria-hidden="true">→</span> {{ operation.to_location|default:"Не зареєстровано на складі" }}</p><small>{{ operation.actor.get_full_name|default:operation.actor.username }}{% if operation.request_id %} · Заявка №{{ operation.request_id }}{% endif %}</small>{% if operation.note %}<p class="operation-note">{{ operation.note }}</p>{% endif %}</li>{% endfor %}</ol>{% else %}<div class="empty-state compact"><p>Складських операцій ще немає.</p></div>{% endif %}</section>
-      {% if pallet_requests %}<section class="panel"><div class="section-title"><h2>Пов’язані заявки</h2></div><div class="table-scroll"><table><thead><tr><th>Заявка</th><th>Лінія</th><th>Автор</th><th>Статус</th></tr></thead><tbody>{% for item in pallet_requests %}<tr><td>№{{ item.pk }}<small>{{ item.created_at|date:"d.m.Y H:i" }}</small></td><td>{{ item.target_line }}</td><td>{{ item.created_by.get_full_name|default:item.created_by.username }}</td><td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+      <section class="panel padded">
+        <div class="section-title plain">
+          <h2>Поточне місце</h2>
+          <span class="subtle-label">ФАКТИЧНЕ РОЗТАШУВАННЯ</span>
+        </div>
+        <div class="location-feature">
+          <span class="location-icon" aria-hidden="true">⌖</span>
+          <div>
+            <strong>{{ pallet.location|default:"Ще не прийнята на склад" }}</strong>
+            <p>
+              {% if pallet.state == "stock" %}
+                Входить до складських залишків
+              {% elif pallet.state == "issued" %}
+                Видана цілою палетою · у залишках не враховується
+              {% else %}
+                Підготовка до першого приймання
+              {% endif %}
+            </p>
+          </div>
+        </div>
+        {% if pallet.accepted_at %}
+          <p class="muted">Перше приймання: {{ pallet.accepted_at|date:"d.m.Y H:i" }}</p>
+        {% endif %}
+      </section>
+      <section class="panel padded">
+        <div class="section-title plain">
+          <h2>Виробничі дані</h2>
+          {% if pallet.accepted_at %}
+            <span class="subtle-label">ЗАФІКСОВАНО ПІСЛЯ ПРИЙМАННЯ</span>
+          {% endif %}
+        </div>
+        <dl class="data-grid">
+          <div>
+            <dt>Номер палети</dt>
+            <dd>
+              {{ pallet.number }}
+            </dd>
+          </div>
+          <div>
+            <dt>Папір / декор</dt>
+            <dd>
+              {{ pallet.decor }}
+            </dd>
+          </div>
+          <div>
+            <dt>Верх / низ</dt>
+            <dd>
+              {{ pallet.get_position_display }}
+            </dd>
+          </div>
+          <div>
+            <dt>Фактична кількість аркушів</dt>
+            <dd>
+              {{ pallet.sheet_count }}
+            </dd>
+          </div>
+          <div>
+            <dt>Граматура</dt>
+            <dd>
+              {{ pallet.grammage|default_if_none:"Не внесено" }}
+              <small>{{ pallet.grammage_unit }}</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Швидкість лінії</dt>
+            <dd>
+              {{ pallet.line_speed|default_if_none:"Не внесено" }}
+              <small>{{ pallet.line_speed_unit }}</small>
+            </dd>
+          </div>
+          <div class="span-full">
+            <dt>Оператор виробничої лінії</dt>
+            <dd>
+              {{ pallet.production_operator|default:"Не внесено" }}
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="panel padded">
+        <div class="section-title plain">
+          <h2>Лабораторні дані</h2>
+          <span class="badge {% if lab_current %}badge-ready{% else %}badge-draft{% endif %}">
+            {% if lab_current %}
+              Підтверджено
+            {% else %}
+              Потребує підтвердження
+            {% endif %}
+          </span>
+        </div>
+        <dl class="data-grid">
+          {% for name, value, unit in pallet.lab_values %}
+            <div>
+              <dt>{{ name }}</dt>
+              <dd>
+                {{ value|default_if_none:"Не внесено" }}
+                <small>{{ unit }}</small>
+              </dd>
+            </div>
+          {% endfor %}
+        </dl>
+        <p class="footnote">
+          Комплектність аналізів не означає автоматичний висновок про якість паперу.
+        </p>
+        {% if lab_current %}
+          <div class="confirmation-meta">
+            Підтвердив:
+            {{ pallet.lab_confirmed_by.get_full_name|default:pallet.lab_confirmed_by.username }}
+            · {{ pallet.lab_confirmed_at|date:"d.m.Y H:i" }}
+          </div>
+        {% endif %}
+      </section>
+      <section class="panel">
+        <div class="section-title">
+          <h2>Історія складських операцій</h2>
+          <span class="muted">{{ operations|length }} записів</span>
+        </div>
+        {% if operations %}
+          <ol class="timeline">
+            {% for operation in operations %}
+              <li>
+                <span class="timeline-dot"></span>
+                <div class="timeline-heading">
+                  <strong>{{ operation.get_kind_display }}</strong>
+                  <time>
+                    {{ operation.occurred_at|date:"d.m.Y H:i" }}
+                  </time>
+                </div>
+                <p>
+                  {{ operation.from_location|default:"Не зареєстровано на складі" }}
+                  <span aria-hidden="true">→</span>
+                  {{ operation.to_location|default:"Не зареєстровано на складі" }}
+                </p>
+                <small>
+                  {{ operation.actor.get_full_name|default:operation.actor.username }}
+                  {% if operation.request_id %}
+                    · Заявка №{{ operation.request_id }}
+                  {% endif %}
+                </small>
+                {% if operation.note %}
+                  <p class="operation-note">{{ operation.note }}</p>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <div class="empty-state compact">
+            <p>Складських операцій ще немає.</p>
+          </div>
+        {% endif %}
+      </section>
+      {% if pallet_requests %}
+        <section class="panel">
+          <div class="section-title">
+            <h2>Пов’язані заявки</h2>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Заявка</th>
+                  <th>Лінія</th>
+                  <th>Автор</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in pallet_requests %}
+                  <tr>
+                    <td>
+                      №{{ item.pk }}
+                      <small>{{ item.created_at|date:"d.m.Y H:i" }}</small>
+                    </td>
+                    <td>{{ item.target_line }}</td>
+                    <td>{{ item.created_by.get_full_name|default:item.created_by.username }}</td>
+                    <td>
+                      <span class="badge badge-{{ item.status }}">
+                        {{ item.get_status_display }}
+                      </span>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      {% endif %}
     </div>
     <aside class="detail-aside">
-      <section class="panel padded"><h2>Готовність до операцій</h2><div class="check-item"><span class="check-symbol {% if lab_current %}checked{% endif %}">{% if lab_current %}✓{% else %}1{% endif %}</span><div><strong>Аналізи</strong><small>{% if lab_current %}Підтверджено актуальні дані{% else %}Заповнення та окреме підтвердження{% endif %}</small></div></div><div class="check-item"><span class="check-symbol {% if label_current %}checked{% endif %}">{% if label_current %}✓{% else %}2{% endif %}</span><div><strong>Фізична бірка</strong><small>{% if label_current %}Актуальність підтверджено{% else %}Підтвердження ще потрібне{% endif %}</small></div></div>{% if label_current %}<p class="confirmation-meta">{{ pallet.label_confirmed_by.get_full_name|default:pallet.label_confirmed_by.username }}<br>{{ pallet.label_confirmed_at|date:"d.m.Y H:i" }}</p>{% endif %}
-        {% if pallet.state != "issued" %}{% if readiness_reasons %}<ul class="reason-list">{% for reason in readiness_reasons %}<li>{{ reason }}</li>{% endfor %}</ul>{% else %}<p class="ready-note">✓ {% if pallet.state == "stock" %}Готова до видачі{% else %}Готова до приймання{% endif %}</p>{% endif %}{% endif %}
-        {% if is_lab and not pallet.accepted_at %}<div class="stack-buttons">{% if not lab_current %}<a class="button"
-                                                                                                        href="{% url 'warehouse:pallet_action' pallet.pk 'confirm-lab' %}">Підтвердити аналізи</a>{% endif %}{% if lab_current and not label_current %}<a class="button button-primary"
-                                                                                                                                                                                                                                                          href="{% url 'warehouse:pallet_action' pallet.pk 'confirm-label' %}">Підтвердити фізичну бірку</a>{% endif %}</div>{% endif %}
+      <section class="panel padded">
+        <h2>Готовність до операцій</h2>
+        <div class="check-item">
+          <span class="check-symbol {% if lab_current %}checked{% endif %}">
+            {% if lab_current %}
+              ✓
+            {% else %}
+              1
+            {% endif %}
+          </span>
+          <div>
+            <strong>Аналізи</strong>
+            <small>
+              {% if lab_current %}
+                Підтверджено актуальні дані
+              {% else %}
+                Заповнення та окреме підтвердження
+              {% endif %}
+            </small>
+          </div>
+        </div>
+        <div class="check-item">
+          <span class="check-symbol {% if label_current %}checked{% endif %}">
+            {% if label_current %}
+              ✓
+            {% else %}
+              2
+            {% endif %}
+          </span>
+          <div>
+            <strong>Фізична бірка</strong>
+            <small>
+              {% if label_current %}
+                Актуальність підтверджено
+              {% else %}
+                Підтвердження ще потрібне
+              {% endif %}
+            </small>
+          </div>
+        </div>
+        {% if label_current %}
+          <p class="confirmation-meta">
+            {{ pallet.label_confirmed_by.get_full_name|default:pallet.label_confirmed_by.username }}
+            <br>
+            {{ pallet.label_confirmed_at|date:"d.m.Y H:i" }}
+          </p>
+        {% endif %}
+        {% if pallet.state != "issued" %}
+          {% if readiness_reasons %}
+            <ul class="reason-list">
+              {% for reason in readiness_reasons %}
+                <li>{{ reason }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="ready-note">
+              ✓
+              {% if pallet.state == "stock" %}
+                Готова до видачі
+              {% else %}
+                Готова до приймання
+              {% endif %}
+            </p>
+          {% endif %}
+        {% endif %}
+        {% if is_lab and not pallet.accepted_at %}
+          <div class="stack-buttons">
+            {% if not lab_current %}
+              <a class="button"
+                 href="{% url 'warehouse:pallet_action' pallet.pk 'confirm-lab' %}">
+                Підтвердити аналізи
+              </a>
+            {% endif %}
+            {% if lab_current and not label_current %}
+              <a class="button button-primary"
+                 href="{% url 'warehouse:pallet_action' pallet.pk 'confirm-label' %}">
+                Підтвердити фізичну бірку
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
       </section>
-      {% if is_driver %}<section class="panel padded"><h2>Складські дії</h2><div class="stack-buttons">{% if pallet.state == "ready" %}<a class="button button-primary"
-                                                                                                                                          href="{% url 'warehouse:pallet_action' pallet.pk 'receive' %}">Прийняти в тимчасову зону</a>{% elif pallet.state == "stock" %}<a class="button button-primary"
-                                                                                                                                                                                                                                                                           href="{% url 'warehouse:pallet_action' pallet.pk 'move' %}">Розмістити / перемістити</a>{% if open_request %}<a class="button"
-                                                                                                                                                                                                                                                                                                                                                                                           href="{% url 'warehouse:request_action' open_request.pk 'fulfill' %}">Виконати заявку №{{ open_request.pk }}</a>{% else %}<a class="button"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        href="{% url 'warehouse:pallet_action' pallet.pk 'issue' %}">Видати за паперовим замовленням</a>{% endif %}{% else %}<p class="muted">{% if pallet.state == "issued" %}Видачу завершено. Повторне приймання та видача недоступні.{% else %}Приймання стане доступним після підтвердження аналізів і фізичної бірки.{% endif %}</p>{% endif %}{% if pallet.position == "bottom" %}<a class="button"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            href="{% url 'warehouse:pallet_action' pallet.pk 'flip' %}">Зафіксувати переворот «низу»</a>{% endif %}</div></section>{% endif %}
-      {% if is_operator %}<section class="panel padded"><h2>Заявка на видачу</h2>{% if open_request %}<p>Відкрита заявка №{{ open_request.pk }}<br><strong>{{ open_request.target_line }}</strong></p>{% if open_request.created_by_id == user.pk %}<a class="button"
-                                                                                                                                                                                                                                                       href="{% url 'warehouse:request_action' open_request.pk 'cancel' %}">Скасувати свою заявку</a>{% endif %}{% elif pallet.state == "stock" %}<p class="muted">Одна заявка – одна ціла палета на обрану лінію.</p><a class="button button-primary"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                         href="{% url 'warehouse:pallet_action' pallet.pk 'request' %}">Замовити палету</a>{% else %}<p class="muted">Заявку можна створити лише для палети на складі.</p>{% endif %}</section>{% endif %}
-      {% if is_lab and pallet.state == "draft" and not pallet.accepted_at %}<section class="panel padded"><h2>Помилкова чернетка</h2><p class="muted">Видалення можливе лише без складських операцій і будь-яких заявок.</p><a class="text-link danger-text"
-                                                                                                                                                                                                                               href="{% url 'warehouse:pallet_action' pallet.pk 'delete' %}">Видалити чернетку</a></section>{% endif %}
+      {% if is_driver %}
+        <section class="panel padded">
+          <h2>Складські дії</h2>
+          <div class="stack-buttons">
+            {% if pallet.state == "ready" %}
+              <a class="button button-primary"
+                 href="{% url 'warehouse:pallet_action' pallet.pk 'receive' %}">
+                Прийняти в тимчасову зону
+              </a>
+            {% elif pallet.state == "stock" %}
+              <a class="button button-primary"
+                 href="{% url 'warehouse:pallet_action' pallet.pk 'move' %}">
+                Розмістити / перемістити
+              </a>
+              {% if open_request %}
+                <a class="button"
+                   href="{% url 'warehouse:request_action' open_request.pk 'fulfill' %}">
+                  Виконати заявку №{{ open_request.pk }}
+                </a>
+              {% else %}
+                <a class="button"
+                   href="{% url 'warehouse:pallet_action' pallet.pk 'issue' %}">
+                  Видати за паперовим замовленням
+                </a>
+              {% endif %}
+            {% else %}
+              <p class="muted">
+                {% if pallet.state == "issued" %}
+                  Видачу завершено. Повторне приймання та видача недоступні.
+                {% else %}
+                  Приймання стане доступним після підтвердження аналізів і фізичної бірки.
+                {% endif %}
+              </p>
+            {% endif %}
+            {% if pallet.position == "bottom" %}
+              <a class="button"
+                 href="{% url 'warehouse:pallet_action' pallet.pk 'flip' %}">
+                Зафіксувати переворот «низу»
+              </a>
+            {% endif %}
+          </div>
+        </section>
+      {% endif %}
+      {% if is_operator %}
+        <section class="panel padded">
+          <h2>Заявка на видачу</h2>
+          {% if open_request %}
+            <p>
+              Відкрита заявка №{{ open_request.pk }}
+              <br>
+              <strong>{{ open_request.target_line }}</strong>
+            </p>
+            {% if open_request.created_by_id == user.pk %}
+              <a class="button"
+                 href="{% url 'warehouse:request_action' open_request.pk 'cancel' %}">
+                Скасувати свою заявку
+              </a>
+            {% endif %}
+          {% elif pallet.state == "stock" %}
+            <p class="muted">Одна заявка – одна ціла палета на обрану лінію.</p>
+            <a class="button button-primary"
+               href="{% url 'warehouse:pallet_action' pallet.pk 'request' %}">Замовити палету</a>
+          {% else %}
+            <p class="muted">Заявку можна створити лише для палети на складі.</p>
+          {% endif %}
+        </section>
+      {% endif %}
+      {% if is_lab and pallet.state == "draft" and not pallet.accepted_at %}
+        <section class="panel padded">
+          <h2>Помилкова чернетка</h2>
+          <p class="muted">Видалення можливе лише без складських операцій і будь-яких заявок.</p>
+          <a class="text-link danger-text"
+             href="{% url 'warehouse:pallet_action' pallet.pk 'delete' %}">Видалити чернетку</a>
+        </section>
+      {% endif %}
     </aside>
   </div>
 {% endblock %}

@@ -359,7 +359,7 @@ def _locked_request(request_id):
 
 
 @transaction.atomic
-def fulfill_request(actor, request_id):
+def fulfill_request(actor, request_id, sheet_count=None):
     require_role(actor, DRIVER)
     pallet, issue_request = _locked_request(request_id)
     _issue(
@@ -368,6 +368,7 @@ def fulfill_request(actor, request_id):
         issue_request.target_line_id,
         f"Виконання електронної заявки №{issue_request.pk}",
         issue_request=issue_request,
+        sheet_count=sheet_count,
     )
     return issue_request
 

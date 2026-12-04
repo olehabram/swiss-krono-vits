@@ -1,11 +1,16 @@
 """Navigation permissions are presentation hints; services enforce access."""
 
-from .roles import DRIVER, LAB, OPERATOR, has_role
+from .roles import DRIVER, LAB, OPERATOR
 
 
 def navigation(request):
     user = request.user
-    roles = [role for role in (LAB, DRIVER, OPERATOR) if has_role(user, role)]
+    assigned = (
+        set(user.groups.values_list("name", flat=True))
+        if user.is_authenticated and user.is_active
+        else set()
+    )
+    roles = [role for role in (LAB, DRIVER, OPERATOR) if role in assigned]
     return {
         "is_lab": LAB in roles,
         "is_driver": DRIVER in roles,

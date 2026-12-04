@@ -2,10 +2,14 @@
   <nav class="pagination" aria-label="Сторінки результатів">
     <span>Сторінка {{ page_obj.number }} із {{ page_obj.paginator.num_pages }}</span>
     <div>
-      {% if page_obj.has_previous %}<a class="button button-small"
-                                       href="?{{ querystring }}&amp;page={{ page_obj.previous_page_number }}">← Попередня</a>{% endif %}
-      {% if page_obj.has_next %}<a class="button button-small"
-                                   href="?{{ querystring }}&amp;page={{ page_obj.next_page_number }}">Наступна →</a>{% endif %}
+      {% if page_obj.has_previous %}
+        <a class="button button-small"
+           href="?{{ querystring }}&amp;page={{ page_obj.previous_page_number }}">← Попередня</a>
+      {% endif %}
+      {% if page_obj.has_next %}
+        <a class="button button-small"
+           href="?{{ querystring }}&amp;page={{ page_obj.next_page_number }}">Наступна →</a>
+      {% endif %}
     </div>
   </nav>
 {% endif %}

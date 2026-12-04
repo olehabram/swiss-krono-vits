@@ -1,4 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Сторінку не знайдено{% endblock %}
-{% block content %}<section class="panel padded error-page"><div class="eyebrow">404 · СТОРІНКУ НЕ ЗНАЙДЕНО</div><h1>Запис недоступний</h1><p>Перевірте адресу або поверніться до реєстру.</p><a class="button button-primary"
-                                                                                                                                                                                                 href="{% url 'warehouse:pallet_list' %}">До реєстру палет</a></section>{% endblock %}
+{% block title %}
+  Сторінку не знайдено
+{% endblock %}
+{% block content %}
+  <section class="panel padded error-page">
+    <div class="eyebrow">404 · СТОРІНКУ НЕ ЗНАЙДЕНО</div>
+    <h1>Запис недоступний</h1>
+    <p>Перевірте адресу або поверніться до реєстру.</p>
+    <a class="button button-primary"
+       href="{% url 'warehouse:pallet_list' %}">До реєстру палет</a>
+  </section>
+{% endblock %}

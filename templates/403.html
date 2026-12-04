@@ -1,4 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Доступ обмежено{% endblock %}
-{% block content %}<section class="panel padded error-page"><div class="eyebrow">403 · ДОСТУП ОБМЕЖЕНО</div><h1>Ця дія недоступна</h1><p>Перевірте свою бізнес-роль та поточний стан палети. Прийняті виробничі картки не редагуються.</p><a class="button button-primary"
-                                                                                                                                                                                                                                             href="{% url 'warehouse:pallet_list' %}">До реєстру палет</a></section>{% endblock %}
+{% block title %}
+  Доступ обмежено
+{% endblock %}
+{% block content %}
+  <section class="panel padded error-page">
+    <div class="eyebrow">403 · ДОСТУП ОБМЕЖЕНО</div>
+    <h1>Ця дія недоступна</h1>
+    <p>
+      Перевірте свою бізнес-роль та поточний стан палети. Прийняті виробничі картки не редагуються.
+    </p>
+    <a class="button button-primary"
+       href="{% url 'warehouse:pallet_list' %}">До реєстру палет</a>
+  </section>
+{% endblock %}

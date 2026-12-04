@@ -1,5 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Бірка №{{ pallet.number }}{% endblock %}
+{% block title %}
+  Бірка №{{ pallet.number }}
+{% endblock %}
 {% block content %}
   <div class="no-print">
     <a class="back-link"
@@ -12,27 +14,81 @@
       </div>
       <button class="button button-primary" type="button" data-print>Друкувати бірку</button>
     </header>
-    {% if not lab_current %}<div class="notice notice-error">Аналізи ще не підтверджено. Доступний лише попередній перегляд чернетки.</div>{% else %}<div class="notice notice-info">Після друку та розміщення бірки на палеті підтвердьте її актуальність окремою дією в картці.</div>{% endif %}
+    {% if not lab_current %}
+      <div class="notice notice-error">
+        Аналізи ще не підтверджено. Доступний лише попередній перегляд чернетки.
+      </div>
+    {% else %}
+      <div class="notice notice-info">
+        Після друку та розміщення бірки на палеті підтвердьте її актуальність окремою дією в картці.
+      </div>
+    {% endif %}
   </div>
   <article class="pallet-label {% if not lab_current %}label-draft{% endif %}">
     <header class="label-header">
-      <strong>SWISS KRONO</strong><span>ДЕКОРАТИВНИЙ ПАПІР</span>
+      <strong>SWISS KRONO</strong>
+      <span>ДЕКОРАТИВНИЙ ПАПІР</span>
     </header>
-    {% if not lab_current %}<div class="draft-banner">Чернетка – не для видачі</div>{% endif %}
-    {% if pallet.is_demo %}<div class="label-demo">НАВЧАЛЬНІ ДАНІ</div>{% endif %}
+    {% if not lab_current %}
+      <div class="draft-banner">Чернетка – не для видачі</div>
+    {% endif %}
+    {% if pallet.is_demo %}
+      <div class="label-demo">НАВЧАЛЬНІ ДАНІ</div>
+    {% endif %}
     <div class="label-identity">
       <span>ПАЛЕТА</span>
       <h2>№{{ pallet.number }}</h2>
       <strong>{{ pallet.get_position_display|upper }}</strong>
     </div>
     <div class="label-decor">{{ pallet.decor }}</div>
-    <div class="label-count"><span>Фактична кількість аркушів</span><strong>{{ pallet.sheet_count }}</strong></div>
-    <table class="label-table"><thead><tr><th>Лабораторний показник</th><th>Значення</th><th>Одиниця</th></tr></thead><tbody>{% for name, value, unit in pallet.lab_values %}<tr><td>{{ name }}</td><td>{{ value|default_if_none:"Не внесено" }}</td><td>{{ unit }}</td></tr>{% endfor %}</tbody></table>
-    <div class="label-production">
-      <p>Граматура: <strong>{{ pallet.grammage|default_if_none:"Не внесено" }}</strong> ({{ pallet.grammage_unit }})</p>
-      <p>Швидкість лінії: <strong>{{ pallet.line_speed|default_if_none:"Не внесено" }}</strong> ({{ pallet.line_speed_unit }})</p>
-      <p>Оператор: <strong>{{ pallet.production_operator|default:"Не внесено" }}</strong></p>
+    <div class="label-count">
+      <span>Фактична кількість аркушів</span>
+      <strong>{{ pallet.sheet_count }}</strong>
     </div>
-    <footer class="label-footer">{% if lab_current %}Аналізи підтверджено: {{ pallet.lab_confirmed_by.get_full_name|default:pallet.lab_confirmed_by.username }} · {{ pallet.lab_confirmed_at|date:"d.m.Y H:i" }}{% else %}Аналізи не підтверджено{% endif %}<br>Версія даних: {{ pallet.revision }} · Не є автоматичним висновком про якість.</footer>
+    <table class="label-table">
+      <thead>
+        <tr>
+          <th>Лабораторний показник</th>
+          <th>Значення</th>
+          <th>Одиниця</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for name, value, unit in pallet.lab_values %}
+          <tr>
+            <td>{{ name }}</td>
+            <td>{{ value|default_if_none:"Не внесено" }}</td>
+            <td>{{ unit }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="label-production">
+      <p>
+        Граматура:
+        <strong>{{ pallet.grammage|default_if_none:"Не внесено" }}</strong>
+        ({{ pallet.grammage_unit }})
+      </p>
+      <p>
+        Швидкість лінії:
+        <strong>{{ pallet.line_speed|default_if_none:"Не внесено" }}</strong>
+        ({{ pallet.line_speed_unit }})
+      </p>
+      <p>
+        Оператор:
+        <strong>{{ pallet.production_operator|default:"Не внесено" }}</strong>
+      </p>
+    </div>
+    <footer class="label-footer">
+      {% if lab_current %}
+        Аналізи підтверджено:
+        {{ pallet.lab_confirmed_by.get_full_name|default:pallet.lab_confirmed_by.username }}
+        · {{ pallet.lab_confirmed_at|date:"d.m.Y H:i" }}
+      {% else %}
+        Аналізи не підтверджено
+      {% endif %}
+      <br>
+      Версія даних: {{ pallet.revision }} · Не є автоматичним висновком про якість.
+    </footer>
   </article>
 {% endblock %}
