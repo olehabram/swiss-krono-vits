@@ -3,7 +3,7 @@
   Палета №{{ pallet.number }}
 {% endblock %}
 {% block content %}
-  <a class="back-link" href="{% url 'warehouse:pallet_list' %}">← До реєстру палет</a>
+  <a class="back-link" href="{% url 'swiss_krono_vits:pallet_list' %}">← До реєстру палет</a>
   <header class="page-heading">
     <div>
       <div class="eyebrow">
@@ -22,12 +22,11 @@
     </div>
     <div class="button-group">
       {% if is_lab %}
-        <a class="button" href="{% url 'warehouse:pallet_label' pallet.pk %}">
-          Перегляд і друк бірки
-        </a>
+        <a class="button"
+           href="{% url 'swiss_krono_vits:pallet_label' pallet.pk %}">Перегляд і друк бірки</a>
         {% if not pallet.accepted_at %}
           <a class="button button-primary"
-             href="{% url 'warehouse:pallet_edit' pallet.pk %}">Редагувати</a>
+             href="{% url 'swiss_krono_vits:pallet_edit' pallet.pk %}">Редагувати</a>
         {% endif %}
       {% endif %}
     </div>
@@ -291,13 +290,13 @@
           <div class="stack-buttons">
             {% if not lab_current %}
               <a class="button"
-                 href="{% url 'warehouse:pallet_action' pallet.pk 'confirm-lab' %}">
+                 href="{% url 'swiss_krono_vits:pallet_action' pallet.pk 'confirm-lab' %}">
                 Підтвердити аналізи
               </a>
             {% endif %}
             {% if lab_current and not label_current %}
               <a class="button button-primary"
-                 href="{% url 'warehouse:pallet_action' pallet.pk 'confirm-label' %}">
+                 href="{% url 'swiss_krono_vits:pallet_action' pallet.pk 'confirm-label' %}">
                 Підтвердити фізичну бірку
               </a>
             {% endif %}
@@ -310,22 +309,22 @@
           <div class="stack-buttons">
             {% if pallet.state == "ready" %}
               <a class="button button-primary"
-                 href="{% url 'warehouse:pallet_action' pallet.pk 'receive' %}">
+                 href="{% url 'swiss_krono_vits:pallet_action' pallet.pk 'receive' %}">
                 Прийняти в тимчасову зону
               </a>
             {% elif pallet.state == "stock" %}
               <a class="button button-primary"
-                 href="{% url 'warehouse:pallet_action' pallet.pk 'move' %}">
+                 href="{% url 'swiss_krono_vits:pallet_action' pallet.pk 'move' %}">
                 Розмістити / перемістити
               </a>
               {% if open_request %}
                 <a class="button"
-                   href="{% url 'warehouse:request_action' open_request.pk 'fulfill' %}">
+                   href="{% url 'swiss_krono_vits:request_action' open_request.pk 'fulfill' %}">
                   Виконати заявку №{{ open_request.pk }}
                 </a>
               {% else %}
                 <a class="button"
-                   href="{% url 'warehouse:pallet_action' pallet.pk 'issue' %}">
+                   href="{% url 'swiss_krono_vits:pallet_action' pallet.pk 'issue' %}">
                   Видати за паперовим замовленням
                 </a>
               {% endif %}
@@ -340,7 +339,7 @@
             {% endif %}
             {% if pallet.position == "bottom" %}
               <a class="button"
-                 href="{% url 'warehouse:pallet_action' pallet.pk 'flip' %}">
+                 href="{% url 'swiss_krono_vits:pallet_action' pallet.pk 'flip' %}">
                 Зафіксувати переворот «низу»
               </a>
             {% endif %}
@@ -358,14 +357,14 @@
             </p>
             {% if open_request.created_by_id == user.pk %}
               <a class="button"
-                 href="{% url 'warehouse:request_action' open_request.pk 'cancel' %}">
+                 href="{% url 'swiss_krono_vits:request_action' open_request.pk 'cancel' %}">
                 Скасувати свою заявку
               </a>
             {% endif %}
           {% elif pallet.state == "stock" %}
             <p class="muted">Одна заявка – одна ціла палета на обрану лінію.</p>
-            <a class="button button-primary"
-               href="{% url 'warehouse:pallet_action' pallet.pk 'request' %}">Замовити палету</a>
+            {% url 'swiss_krono_vits:pallet_action' pallet.pk 'request' as request_url %}
+            <a class="button button-primary" href="{{ request_url }}">Замовити палету</a>
           {% else %}
             <p class="muted">Заявку можна створити лише для палети на складі.</p>
           {% endif %}
@@ -375,8 +374,8 @@
         <section class="panel padded">
           <h2>Помилкова чернетка</h2>
           <p class="muted">Видалення можливе лише без складських операцій і будь-яких заявок.</p>
-          <a class="text-link danger-text"
-             href="{% url 'warehouse:pallet_action' pallet.pk 'delete' %}">Видалити чернетку</a>
+          {% url 'swiss_krono_vits:pallet_action' pallet.pk 'delete' as delete_url %}
+          <a class="text-link danger-text" href="{{ delete_url }}">Видалити чернетку</a>
         </section>
       {% endif %}
     </aside>

@@ -13,8 +13,8 @@ from django.db import connection, transaction
 from django.test import Client
 
 from scripts.bootstrap_db import protect_file
-from warehouse.models import Pallet
-from warehouse.roles import DRIVER, LAB, OPERATOR
+from swiss_krono_vits.models import Pallet
+from swiss_krono_vits.roles import DRIVER, LAB, OPERATOR
 
 
 class Command(BaseCommand):

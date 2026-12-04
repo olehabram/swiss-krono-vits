@@ -27,7 +27,7 @@
     </div>
     {% if is_lab %}
       <a class="button button-primary"
-         href="{% url 'warehouse:pallet_create' %}">
+         href="{% url 'swiss_krono_vits:pallet_create' %}">
         <span aria-hidden="true">+</span>
         Нова палета
       </a>
@@ -174,8 +174,8 @@
             {% for pallet in page_obj %}
               <tr>
                 <td>
-                  <a class="pallet-number"
-                     href="{% url 'warehouse:pallet_detail' pallet.pk %}">№{{ pallet.number }}</a>
+                  {% url 'swiss_krono_vits:pallet_detail' pallet.pk as pallet_url %}
+                  <a class="pallet-number" href="{{ pallet_url }}">№{{ pallet.number }}</a>
                   <small>
                     {{ pallet.decor }}
                     {% if pallet.is_demo %}
@@ -206,7 +206,7 @@
                 </td>
                 <td>
                   <a class="row-arrow"
-                     href="{% url 'warehouse:pallet_detail' pallet.pk %}"
+                     href="{% url 'swiss_krono_vits:pallet_detail' pallet.pk %}"
                      aria-label="Відкрити палету {{ pallet.number }}">→</a>
                 </td>
               </tr>
@@ -226,7 +226,7 @@
         </p>
       </div>
     {% endif %}
-    {% include "warehouse/pagination.html" %}
+    {% include "swiss_krono_vits/pagination.html" %}
   </section>
   <p class="footnote">
     Залишки враховують тільки стан «На складі». Підсумки охоплюють усі сторінки результатів.

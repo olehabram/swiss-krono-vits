@@ -109,7 +109,7 @@ class Migration(migrations.Migration):
                     models.ForeignKey(
                         on_delete=django.db.models.deletion.PROTECT,
                         related_name="target_requests",
-                        to="warehouse.location",
+                        to="swiss_krono_vits.location",
                     ),
                 ),
             ],
@@ -321,7 +321,7 @@ class Migration(migrations.Migration):
                         null=True,
                         on_delete=django.db.models.deletion.PROTECT,
                         related_name="pallets",
-                        to="warehouse.location",
+                        to="swiss_krono_vits.location",
                     ),
                 ),
                 (
@@ -332,7 +332,7 @@ class Migration(migrations.Migration):
                         null=True,
                         on_delete=django.db.models.deletion.PROTECT,
                         related_name="occupant",
-                        to="warehouse.location",
+                        to="swiss_krono_vits.location",
                     ),
                 ),
             ],
@@ -371,7 +371,7 @@ class Migration(migrations.Migration):
                     "actor",
                     models.ForeignKey(
                         on_delete=django.db.models.deletion.PROTECT,
-                        related_name="warehouse_operations",
+                        related_name="swiss_krono_vits_operations",
                         to=settings.AUTH_USER_MODEL,
                     ),
                 ),
@@ -382,7 +382,7 @@ class Migration(migrations.Migration):
                         null=True,
                         on_delete=django.db.models.deletion.PROTECT,
                         related_name="departures",
-                        to="warehouse.location",
+                        to="swiss_krono_vits.location",
                     ),
                 ),
                 (
@@ -392,7 +392,7 @@ class Migration(migrations.Migration):
                         null=True,
                         on_delete=django.db.models.deletion.PROTECT,
                         related_name="operation",
-                        to="warehouse.issuerequest",
+                        to="swiss_krono_vits.issuerequest",
                     ),
                 ),
                 (
@@ -402,7 +402,7 @@ class Migration(migrations.Migration):
                         null=True,
                         on_delete=django.db.models.deletion.PROTECT,
                         related_name="arrivals",
-                        to="warehouse.location",
+                        to="swiss_krono_vits.location",
                     ),
                 ),
                 (
@@ -410,7 +410,7 @@ class Migration(migrations.Migration):
                     models.ForeignKey(
                         on_delete=django.db.models.deletion.PROTECT,
                         related_name="operations",
-                        to="warehouse.pallet",
+                        to="swiss_krono_vits.pallet",
                     ),
                 ),
             ],
@@ -426,12 +426,12 @@ class Migration(migrations.Migration):
             field=models.ForeignKey(
                 on_delete=django.db.models.deletion.PROTECT,
                 related_name="requests",
-                to="warehouse.pallet",
+                to="swiss_krono_vits.pallet",
             ),
         ),
         migrations.AddIndex(
             model_name="pallet",
-            index=models.Index(fields=["state", "position"], name="warehouse_p_state_5a4837_idx"),
+            index=models.Index(fields=["state", "position"], name="skv_pallet_state_position_idx"),
         ),
         migrations.AddConstraint(
             model_name="pallet",

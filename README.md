@@ -1,4 +1,4 @@
-# Система обліку складських операцій
+# swiss krono vits – система обліку складських операцій
 
 Навчальний вебзастосунок для палет декоративного паперу Swiss Krono. Тема №46. Один склад, адресні
 палетомісця та лінії ламінату №3, №4, №8. Інтерфейс українською, часовий пояс Europe/Kyiv. Дані
@@ -68,6 +68,7 @@ PostgreSQL має працювати. Активувати `.venv` або змі
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py test --keepdb
+.\.venv\Scripts\python.exe -m unittest discover -s scripts -p test_rename_app.py
 .\.venv\Scripts\python.exe -m ruff check .
 .\.venv\Scripts\python.exe -m ruff format --check .
 .\.venv\Scripts\python.exe -m djlint templates --check

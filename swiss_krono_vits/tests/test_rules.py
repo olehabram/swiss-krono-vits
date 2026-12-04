@@ -2,7 +2,12 @@ from datetime import datetime, timezone
 from types import SimpleNamespace
 from unittest import TestCase
 
-from warehouse.rules import analysis_reasons, lab_is_current, label_is_current, readiness_reasons
+from swiss_krono_vits.rules import (
+    analysis_reasons,
+    lab_is_current,
+    label_is_current,
+    readiness_reasons,
+)
 
 
 def ready(**overrides):

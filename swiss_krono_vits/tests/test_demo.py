@@ -6,8 +6,8 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
 
-from warehouse import services
-from warehouse.models import IssueRequest, Location, Operation, Pallet
+from swiss_krono_vits import services
+from swiss_krono_vits.models import IssueRequest, Location, Operation, Pallet
 
 
 class DemoDataTests(TestCase):

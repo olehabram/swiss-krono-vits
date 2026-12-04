@@ -10,9 +10,8 @@
       <p>Одна палета, одна цільова лінія, узгоджене виконання.</p>
     </div>
     {% if is_operator %}
-      <a class="button button-primary" href="{% url 'warehouse:stock_list' %}">
-        Обрати палету для заявки →
-      </a>
+      <a class="button button-primary"
+         href="{% url 'swiss_krono_vits:stock_list' %}">Обрати палету для заявки →</a>
     {% endif %}
   </header>
   <section class="panel">
@@ -49,7 +48,7 @@
                 </td>
                 <td>
                   <a class="pallet-number"
-                     href="{% url 'warehouse:pallet_detail' item.pallet_id %}">
+                     href="{% url 'swiss_krono_vits:pallet_detail' item.pallet_id %}">
                     №{{ item.pallet.number }}
                   </a>
                   <small>{{ item.pallet.decor }}</small>
@@ -64,13 +63,13 @@
                     <div class="button-group">
                       {% if is_driver %}
                         <a class="button button-small button-dark"
-                           href="{% url 'warehouse:request_action' item.pk 'fulfill' %}">
+                           href="{% url 'swiss_krono_vits:request_action' item.pk 'fulfill' %}">
                           Виконати
                         </a>
                       {% endif %}
                       {% if is_operator and item.created_by_id == user.pk %}
                         <a class="button button-small"
-                           href="{% url 'warehouse:request_action' item.pk 'cancel' %}">
+                           href="{% url 'swiss_krono_vits:request_action' item.pk 'cancel' %}">
                           Скасувати
                         </a>
                       {% endif %}
@@ -91,6 +90,6 @@
         <p>Оператор створює заявку з картки палети, що перебуває на складі.</p>
       </div>
     {% endif %}
-    {% include "warehouse/pagination.html" %}
+    {% include "swiss_krono_vits/pagination.html" %}
   </section>
 {% endblock %}

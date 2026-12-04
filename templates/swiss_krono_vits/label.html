@@ -4,8 +4,8 @@
 {% endblock %}
 {% block content %}
   <div class="no-print">
-    <a class="back-link"
-       href="{% url 'warehouse:pallet_detail' pallet.pk %}">← До палети №{{ pallet.number }}</a>
+    {% url 'swiss_krono_vits:pallet_detail' pallet.pk as pallet_url %}
+    <a class="back-link" href="{{ pallet_url }}">← До палети №{{ pallet.number }}</a>
     <header class="page-heading">
       <div>
         <div class="eyebrow">БІРКА ПАЛЕТИ</div>
@@ -26,7 +26,7 @@
   </div>
   <article class="pallet-label {% if not lab_current %}label-draft{% endif %}">
     <header class="label-header">
-      <strong>SWISS KRONO</strong>
+      <strong>swiss krono vits</strong>
       <span>ДЕКОРАТИВНИЙ ПАПІР</span>
     </header>
     {% if not lab_current %}

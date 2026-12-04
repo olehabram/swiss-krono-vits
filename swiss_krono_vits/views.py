@@ -67,7 +67,7 @@ def _pallet_list(request, stock_only=False):
     query.pop("page", None)
     return render(
         request,
-        "warehouse/pallet_list.html",
+        "swiss_krono_vits/pallet_list.html",
         {
             "page_obj": page,
             "totals": totals,
@@ -79,7 +79,9 @@ def _pallet_list(request, stock_only=False):
             "positions": Pallet.Position.choices,
             "querystring": query.urlencode(),
             "nav": "stock" if stock_only else "pallets",
-            "reset_url": reverse("warehouse:stock_list" if stock_only else "warehouse:pallet_list"),
+            "reset_url": reverse(
+                "swiss_krono_vits:stock_list" if stock_only else "swiss_krono_vits:pallet_list"
+            ),
         },
     )
 
@@ -109,7 +111,7 @@ def pallet_detail(request, pk):
     )
     return render(
         request,
-        "warehouse/pallet_detail.html",
+        "swiss_krono_vits/pallet_detail.html",
         {
             "pallet": pallet,
             "open_request": open_request,
@@ -141,15 +143,15 @@ def pallet_create(request):
             add_service_errors(form, error)
         else:
             messages.success(request, f"Чернетку палети №{pallet.number} створено.")
-            return redirect("warehouse:pallet_detail", pk=pallet.pk)
+            return redirect("swiss_krono_vits:pallet_detail", pk=pallet.pk)
     return render(
         request,
-        "warehouse/pallet_form.html",
+        "swiss_krono_vits/pallet_form.html",
         {
             "form": form,
             "nav": "pallets",
             "editing": False,
-            "return_url": reverse("warehouse:pallet_list"),
+            "return_url": reverse("swiss_krono_vits:pallet_list"),
         },
     )
 
@@ -174,16 +176,16 @@ def pallet_edit(request, pk):
             add_service_errors(form, error)
         else:
             messages.success(request, "Картку збережено. Перевірте актуальність підтверджень.")
-            return redirect("warehouse:pallet_detail", pk=pallet.pk)
+            return redirect("swiss_krono_vits:pallet_detail", pk=pallet.pk)
     return render(
         request,
-        "warehouse/pallet_form.html",
+        "swiss_krono_vits/pallet_form.html",
         {
             "form": form,
             "pallet": pallet,
             "nav": "pallets",
             "editing": True,
-            "return_url": reverse("warehouse:pallet_detail", args=[pk]),
+            "return_url": reverse("swiss_krono_vits:pallet_detail", args=[pk]),
         },
     )
 
@@ -248,11 +250,11 @@ def pallet_action(request, pk, action):
         else:
             messages.success(request, "Дію успішно збережено.")
             if action == "delete":
-                return redirect("warehouse:pallet_list")
-            return redirect("warehouse:pallet_detail", pk=pk)
+                return redirect("swiss_krono_vits:pallet_list")
+            return redirect("swiss_krono_vits:pallet_detail", pk=pk)
     return render(
         request,
-        "warehouse/action.html",
+        "swiss_krono_vits/action.html",
         {
             "form": form,
             "pallet": pallet,
@@ -273,7 +275,7 @@ def pallet_label(request, pk):
     pallet = get_object_or_404(Pallet.objects.select_related("lab_confirmed_by"), pk=pk)
     return render(
         request,
-        "warehouse/label.html",
+        "swiss_krono_vits/label.html",
         {"pallet": pallet, "lab_current": rules.lab_is_current(pallet), "nav": "pallets"},
     )
 
@@ -288,7 +290,7 @@ def request_list(request):
     page = Paginator(requests.order_by("-created_at", "-pk"), 25).get_page(request.GET.get("page"))
     return render(
         request,
-        "warehouse/request_list.html",
+        "swiss_krono_vits/request_list.html",
         {
             "page_obj": page,
             "status": status,
@@ -331,10 +333,10 @@ def request_action(request, pk, action):
             messages.success(
                 request, "Заявку виконано." if action == "fulfill" else "Заявку скасовано."
             )
-            return redirect("warehouse:request_list")
+            return redirect("swiss_krono_vits:request_list")
     return render(
         request,
-        "warehouse/request_action.html",
+        "swiss_krono_vits/request_action.html",
         {"form": form, "issue_request": issue_request, "action": action, "nav": "requests"},
     )
 
@@ -346,4 +348,4 @@ def history(request):
         "pallet", "actor", "from_location", "to_location", "request"
     ).order_by("-occurred_at", "-pk")
     page = Paginator(operations, 30).get_page(request.GET.get("page"))
-    return render(request, "warehouse/history.html", {"page_obj": page, "nav": "history"})
+    return render(request, "swiss_krono_vits/history.html", {"page_obj": page, "nav": "history"})

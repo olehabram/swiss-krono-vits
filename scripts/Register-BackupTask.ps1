@@ -25,7 +25,7 @@ if ($null -ne $existing) {
     }
 }
 Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger `
-    -Principal $principal -Settings $options -Description 'Local Swiss Krono daily database backup' `
+    -Principal $principal -Settings $options -Description 'swiss krono vits daily database backup' `
     -Force | Out-Null
 Start-ScheduledTask -TaskName $taskName
 Write-Output "Daily task registered at $Time and a verification run started."

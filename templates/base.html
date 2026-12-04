@@ -9,40 +9,40 @@
       {% block title %}
         Облік складу
       {% endblock %}
-      · Swiss Krono
+      · swiss krono vits
     </title>
-    <link rel="stylesheet" href="{% static 'warehouse/app.css' %}">
-    <script src="{% static 'warehouse/app.js' %}" defer></script>
+    <link rel="stylesheet" href="{% static 'swiss_krono_vits/app.css' %}">
+    <script src="{% static 'swiss_krono_vits/app.js' %}" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">До основного вмісту</a>
     {% if user.is_authenticated %}
       <aside class="sidebar" aria-label="Основна навігація">
-        <a class="brand" href="{% url 'warehouse:pallet_list' %}">
+        <a class="brand" href="{% url 'swiss_krono_vits:pallet_list' %}">
           <span class="brand-mark" aria-hidden="true">K</span>
           <span>
-            SWISS KRONO
+            swiss krono vits
             <small>СКЛАДСЬКИЙ ОБЛІК</small>
           </span>
         </a>
         <div class="workspace-label">РОБОЧИЙ ПРОСТІР</div>
         <nav class="nav-list">
-          <a href="{% url 'warehouse:pallet_list' %}"
+          <a href="{% url 'swiss_krono_vits:pallet_list' %}"
              class="{% if nav == 'pallets' %}active{% endif %}">
             <span aria-hidden="true">▦</span>
             Палети
           </a>
-          <a href="{% url 'warehouse:stock_list' %}"
+          <a href="{% url 'swiss_krono_vits:stock_list' %}"
              class="{% if nav == 'stock' %}active{% endif %}">
             <span aria-hidden="true">▤</span>
             Залишки на складі
           </a>
-          <a href="{% url 'warehouse:request_list' %}"
+          <a href="{% url 'swiss_krono_vits:request_list' %}"
              class="{% if nav == 'requests' %}active{% endif %}">
             <span aria-hidden="true">↗</span>
             Заявки на видачу
           </a>
-          <a href="{% url 'warehouse:history' %}"
+          <a href="{% url 'swiss_krono_vits:history' %}"
              class="{% if nav == 'history' %}active{% endif %}">
             <span aria-hidden="true">◷</span>
             Історія операцій

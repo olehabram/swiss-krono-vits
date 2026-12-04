@@ -2,7 +2,7 @@ from django.urls import path
 
 from . import views
 
-app_name = "warehouse"
+app_name = "swiss_krono_vits"
 
 urlpatterns = [
     path("", views.pallet_list, name="pallet_list"),

@@ -48,4 +48,6 @@ Invoke-PostgresTool -Name 'pg_restore' -Settings $settings -Arguments (
 )
 $timer.Stop()
 Write-Output ('Restored to {0} in {1:N2} seconds.' -f $TargetDatabase, $timer.Elapsed.TotalSeconds)
+Write-Output ('Before using a historical archive with the current app, run: ' +
+    '.\.venv\Scripts\python.exe scripts/rename_app.py --database ' + $TargetDatabase + ' --apply')
 Write-Output 'Run scripts/verify_restore.py to compare counts and data fingerprints.'

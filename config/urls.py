@@ -2,7 +2,10 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
-from warehouse.forms import LoginForm
+from swiss_krono_vits.forms import LoginForm
+
+admin.site.site_header = "swiss krono vits"
+admin.site.site_title = "swiss krono vits"
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -10,5 +13,5 @@ urlpatterns = [
         "accounts/login/", auth_views.LoginView.as_view(authentication_form=LoginForm), name="login"
     ),
     path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
-    path("", include("warehouse.urls")),
+    path("", include("swiss_krono_vits.urls")),
 ]

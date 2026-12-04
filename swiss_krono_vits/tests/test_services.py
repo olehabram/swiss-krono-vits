@@ -9,10 +9,10 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, close_old_connections, connection, transaction
 from django.test import TestCase, TransactionTestCase
 
-from warehouse import services
-from warehouse.models import IssueRequest, Location, Operation, Pallet
-from warehouse.roles import DRIVER, LAB, OPERATOR
-from warehouse.rules import lab_is_current, label_is_current
+from swiss_krono_vits import services
+from swiss_krono_vits.models import IssueRequest, Location, Operation, Pallet
+from swiss_krono_vits.roles import DRIVER, LAB, OPERATOR
+from swiss_krono_vits.rules import lab_is_current, label_is_current
 
 
 class ServiceFixtures:
@@ -279,7 +279,7 @@ class MovementTests(ServiceFixtures, TestCase):
     def test_history_failure_rolls_back_move_and_receive(self):
         pallet = self.stock()
         with patch(
-            "warehouse.services.Operation.objects.create", side_effect=RuntimeError("fault")
+            "swiss_krono_vits.services.Operation.objects.create", side_effect=RuntimeError("fault")
         ):
             with self.assertRaises(RuntimeError):
                 services.move_pallet(self.driver, pallet.pk, self.slot.pk)
@@ -289,7 +289,7 @@ class MovementTests(ServiceFixtures, TestCase):
         self.assertEqual(pallet.operations.count(), 1)
         ready = self.ready("4421")
         with patch(
-            "warehouse.services.Operation.objects.create", side_effect=RuntimeError("fault")
+            "swiss_krono_vits.services.Operation.objects.create", side_effect=RuntimeError("fault")
         ):
             with self.assertRaises(RuntimeError):
                 services.receive_pallet(self.driver, ready.pk)
@@ -362,7 +362,7 @@ class RequestTests(ServiceFixtures, TestCase):
         services.move_pallet(self.driver, pallet.pk, self.slot.pk)
         request = services.create_request(self.operator, pallet.pk, self.line.pk)
         with patch(
-            "warehouse.services.Operation.objects.create", side_effect=RuntimeError("fault")
+            "swiss_krono_vits.services.Operation.objects.create", side_effect=RuntimeError("fault")
         ):
             with self.assertRaises(RuntimeError):
                 services.fulfill_request(self.driver, request.pk)

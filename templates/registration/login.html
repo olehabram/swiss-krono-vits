@@ -8,7 +8,7 @@
       <div class="brand brand-light">
         <span class="brand-mark">K</span>
         <span>
-          SWISS KRONO
+          swiss krono vits
           <small>СКЛАДСЬКИЙ ОБЛІК</small>
         </span>
       </div>
@@ -20,7 +20,7 @@
           На своєму місці.
         </h1>
         <p>Картки, лабораторні дані та складські операції в одному робочому просторі.</p>
-        <div class="warehouse-graphic" aria-hidden="true">
+        <div class="swiss-krono-vits-graphic" aria-hidden="true">
           <div class="rack">
             <i>≡</i>
             <i>≡</i>
@@ -44,9 +44,9 @@
         <p class="muted">Використайте обліковий запис своєї робочої ролі.</p>
         <form method="post" class="stack-form">
           {% csrf_token %}
-          {% include "warehouse/form_errors.html" %}
+          {% include "swiss_krono_vits/form_errors.html" %}
           {% for field in form.visible_fields %}
-            {% include "warehouse/field.html" %}
+            {% include "swiss_krono_vits/field.html" %}
           {% endfor %}
           <input type="hidden" name="next" value="{{ next }}">
           <button class="button button-primary button-wide" type="submit">

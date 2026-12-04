@@ -7,9 +7,9 @@ from django.contrib.auth.models import Group
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from warehouse import services
-from warehouse.models import Location, Pallet
-from warehouse.roles import DRIVER, LAB, OPERATOR
+from swiss_krono_vits import services
+from swiss_krono_vits.models import Location, Pallet
+from swiss_krono_vits.roles import DRIVER, LAB, OPERATOR
 
 DEMO_USERS = (
     ("lab", LAB, "Навчальний", "лаборант"),

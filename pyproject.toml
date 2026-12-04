@@ -7,7 +7,7 @@ extend-exclude = [".venv", "local", "node_modules"]
 select = ["E4", "E7", "E9", "F", "I", "E501"]
 
 [tool.ruff.lint.per-file-ignores]
-"warehouse/migrations/*.py" = ["E501"]
+"swiss_krono_vits/migrations/*.py" = ["E501"]
 
 [tool.djlint]
 profile = "django"

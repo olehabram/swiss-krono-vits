@@ -39,6 +39,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Setup.ps1
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Setup-Database.ps1
+.\.venv\Scripts\python.exe scripts/rename_app.py --database swiss_krono_vits --apply
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py seed_demo
 .\.venv\Scripts\python.exe manage.py set_demo_passwords
@@ -59,6 +60,31 @@ npm.cmd ci
 Вона не потребує C-компілятора. `Setup.ps1` установлює цю змінну лише на час інсталяції й повертає
 попереднє значення після завершення.
 
+## Оновлення бази після перейменування застосунку
+
+Для встановлення, створеного з попереднім пакетом `warehouse`, спочатку зупиніть сервер через
+`Ctrl+C` і створіть резервну копію. Перейменування таблиць і службових записів Django потрібно
+виконати **до** `manage.py migrate` або запуску нового застосунку:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Backup.ps1
+.\.venv\Scripts\python.exe scripts/rename_app.py --database swiss_krono_vits --apply
+.\.venv\Scripts\python.exe manage.py migrate
+```
+
+Для наявних допоміжних баз зі старою схемою застосуйте той самий перехід перед тестами,
+навантаженням або роботою з відновленою базою:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/rename_app.py --database test_swiss_krono_vits --apply
+.\.venv\Scripts\python.exe scripts/rename_app.py --database load_swiss_krono_vits --apply
+.\.venv\Scripts\python.exe scripts/rename_app.py --database restore_swiss_krono_vits --apply
+```
+
+Перехід зберігає дані, користувачів і паролі. Для порожньої або вже перейменованої бази скрипт
+нічого не змінює. Після відновлення історичної резервної копії зі схемою `warehouse` виконайте
+`rename_app.py` для цільової бази після `Restore.ps1`, перед міграціями та запуском застосунку.
+
 ## Запуск після перезавантаження
 
 Переконайтеся, що служба PostgreSQL працює, відкрийте корінь проєкту й запустіть:
@@ -76,6 +102,7 @@ npm.cmd ci
 .\.venv\Scripts\python.exe manage.py check
 .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 .\.venv\Scripts\python.exe manage.py test --keepdb
+.\.venv\Scripts\python.exe -m unittest discover -s scripts -p test_rename_app.py
 .\.venv\Scripts\python.exe -m ruff check .
 .\.venv\Scripts\python.exe -m ruff format --check .
 .\.venv\Scripts\python.exe -m djlint templates --check

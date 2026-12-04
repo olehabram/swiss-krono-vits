@@ -22,10 +22,10 @@ HOST = "127.0.0.1"
 PORT = 8002
 URL = f"http://{HOST}:{PORT}/accounts/login/"
 TABLES = (
-    "warehouse_issuerequest",
-    "warehouse_location",
-    "warehouse_operation",
-    "warehouse_pallet",
+    "swiss_krono_vits_issuerequest",
+    "swiss_krono_vits_location",
+    "swiss_krono_vits_operation",
+    "swiss_krono_vits_pallet",
 )
 
 
@@ -82,16 +82,17 @@ def snapshot(values):
             row[0]
             for row in connection.execute(
                 "SELECT tablename FROM pg_tables "
-                "WHERE schemaname='public' AND tablename LIKE 'warehouse_%' ORDER BY tablename"
+                "WHERE schemaname='public' "
+                "AND starts_with(tablename, 'swiss_krono_vits_') ORDER BY tablename"
             )
         ]
         if tables != list(TABLES):
-            raise ValueError("Expected migrated warehouse tables were not found.")
+            raise ValueError("Expected migrated swiss_krono_vits tables were not found.")
         result = {}
         for table in tables:
             count, digest = fingerprint(connection, table)
             result[table] = {"rows": count, "sha256": digest}
-        if result["warehouse_pallet"]["rows"] == 0:
+        if result["swiss_krono_vits_pallet"]["rows"] == 0:
             raise ValueError("No pallets to verify; prepare demonstration data first.")
         return result
 

@@ -135,7 +135,7 @@ class Pallet(models.Model):
         ordering = ("-created_at", "-pk")
         verbose_name = "Палета"
         verbose_name_plural = "Палети"
-        indexes = [models.Index(fields=["state", "position"])]
+        indexes = [models.Index(fields=["state", "position"], name="skv_pallet_state_position_idx")]
         constraints = [
             models.CheckConstraint(condition=Q(sheet_count__gt=0), name="pallet_positive_sheets"),
             models.CheckConstraint(
@@ -258,7 +258,9 @@ class Operation(models.Model):
     pallet = models.ForeignKey(Pallet, on_delete=models.PROTECT, related_name="operations")
     kind = models.CharField("Тип операції", max_length=10, choices=Kind.choices)
     actor = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="warehouse_operations"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="swiss_krono_vits_operations",
     )
     occurred_at = models.DateTimeField(auto_now_add=True)
     from_location = models.ForeignKey(

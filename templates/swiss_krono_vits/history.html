@@ -38,7 +38,7 @@
                 </td>
                 <td>
                   <a class="pallet-number"
-                     href="{% url 'warehouse:pallet_detail' operation.pallet_id %}">
+                     href="{% url 'swiss_krono_vits:pallet_detail' operation.pallet_id %}">
                     №{{ operation.pallet.number }}
                   </a>
                 </td>
@@ -65,6 +65,6 @@
         <p>Після першої складської операції тут з’явиться запис із виконавцем і часом.</p>
       </div>
     {% endif %}
-    {% include "warehouse/pagination.html" %}
+    {% include "swiss_krono_vits/pagination.html" %}
   </section>
 {% endblock %}

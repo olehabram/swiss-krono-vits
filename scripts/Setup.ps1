@@ -43,6 +43,8 @@ try {
     }
     if (-not $SkipDatabase) {
         & (Join-Path $PSScriptRoot 'Setup-Database.ps1')
+        & $python (Join-Path $PSScriptRoot 'rename_app.py') --database swiss_krono_vits --apply
+        if ($LASTEXITCODE -ne 0) { throw 'Application name upgrade failed. Existing data was preserved.' }
         & $python manage.py migrate
         if ($LASTEXITCODE -ne 0) { throw 'Database migration failed.' }
         & $python manage.py seed_demo

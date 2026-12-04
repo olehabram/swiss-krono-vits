@@ -1004,7 +1004,7 @@ td small {
   color: #84929d;
   font-size: 10px;
 }
-.warehouse-graphic {
+.swiss-krono-vits-graphic {
   border-bottom: 2px solid #5a6269;
   position: relative;
   width: 330px;
@@ -1283,7 +1283,7 @@ td small {
   .login-panel {
     padding: 30px;
   }
-  .warehouse-graphic {
+  .swiss-krono-vits-graphic {
     width: 100%;
   }
 }

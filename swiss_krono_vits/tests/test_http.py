@@ -5,9 +5,9 @@ from django.contrib.auth.models import Group
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from warehouse import services
-from warehouse.models import Location, Pallet
-from warehouse.roles import DRIVER, LAB, OPERATOR
+from swiss_krono_vits import services
+from swiss_krono_vits.models import Location, Pallet
+from swiss_krono_vits.roles import DRIVER, LAB, OPERATOR
 
 
 class HttpAcceptanceTests(TestCase):
@@ -38,11 +38,11 @@ class HttpAcceptanceTests(TestCase):
         )
 
     def action_url(self, pallet, action):
-        return reverse("warehouse:pallet_action", args=[pallet.pk, action])
+        return reverse("swiss_krono_vits:pallet_action", args=[pallet.pk, action])
 
     def test_minimum_draft_fields_and_inline_validation(self):
         self.client.force_login(self.users["lab"])
-        url = reverse("warehouse:pallet_create")
+        url = reverse("swiss_krono_vits:pallet_create")
         data = {"number": "4420", "decor": "Демо", "position": "top", "sheet_count": "100"}
         response = self.client.post(url, data)
         self.assertEqual(response.status_code, 302)
@@ -58,7 +58,7 @@ class HttpAcceptanceTests(TestCase):
     def test_three_role_full_journey_and_print_does_not_confirm(self):
         pallet = self.draft()
         self.client.force_login(self.users["lab"])
-        label_url = reverse("warehouse:pallet_label", args=[pallet.pk])
+        label_url = reverse("swiss_krono_vits:pallet_label", args=[pallet.pk])
         self.assertContains(self.client.get(label_url), "Чернетка")
         for action in ("confirm-lab", "confirm-label"):
             response = self.client.post(self.action_url(pallet, action), {"expected_revision": 1})
@@ -85,7 +85,7 @@ class HttpAcceptanceTests(TestCase):
         request = pallet.requests.get()
         self.client.force_login(self.users["driver"])
         response = self.client.post(
-            reverse("warehouse:request_action", args=[request.pk, "fulfill"])
+            reverse("swiss_krono_vits:request_action", args=[request.pk, "fulfill"])
         )
         self.assertEqual(response.status_code, 302)
         pallet.refresh_from_db()
@@ -115,12 +115,14 @@ class HttpAcceptanceTests(TestCase):
                             self.client.post(self.action_url(pallet, action)).status_code, 403
                         )
             for name in ("pallet_list", "stock_list", "request_list", "history"):
-                self.assertEqual(self.client.get(reverse(f"warehouse:{name}")).status_code, 200)
+                self.assertEqual(
+                    self.client.get(reverse(f"swiss_krono_vits:{name}")).status_code, 200
+                )
         self.assertEqual(pallet.operations.count(), 0)
 
     def test_csrf_and_anonymous_and_no_role_access(self):
         pallet = self.draft()
-        self.assertEqual(self.client.get(reverse("warehouse:pallet_list")).status_code, 302)
+        self.assertEqual(self.client.get(reverse("swiss_krono_vits:pallet_list")).status_code, 302)
         client = Client(enforce_csrf_checks=True)
         client.force_login(self.users["lab"])
         self.assertEqual(
@@ -131,7 +133,7 @@ class HttpAcceptanceTests(TestCase):
         )
         outsider = get_user_model().objects.create_user("outsider")
         self.client.force_login(outsider)
-        self.assertEqual(self.client.get(reverse("warehouse:pallet_list")).status_code, 403)
+        self.assertEqual(self.client.get(reverse("swiss_krono_vits:pallet_list")).status_code, 403)
 
     def test_get_actions_do_not_mutate(self):
         pallet = self.draft()
@@ -157,11 +159,11 @@ class HttpAcceptanceTests(TestCase):
         services.confirm_label(self.users["lab"], ready.pk, ready.revision)
         services.receive_pallet(self.users["driver"], ready.pk)
         self.client.force_login(self.users["operator"])
-        response = self.client.get(reverse("warehouse:pallet_list"), {"decor": "Навчальний"})
+        response = self.client.get(reverse("swiss_krono_vits:pallet_list"), {"decor": "Навчальний"})
         self.assertEqual(len(response.context["page_obj"]), 25)
         self.assertEqual(response.context["totals"]["pallet_count"], 30)
         self.assertEqual(response.context["totals"]["sheet_total"], 12000)
-        stock = self.client.get(reverse("warehouse:stock_list"))
+        stock = self.client.get(reverse("swiss_krono_vits:stock_list"))
         self.assertEqual(stock.context["totals"]["pallet_count"], 1)
         self.assertEqual(stock.context["totals"]["sheet_total"], 400)
 
@@ -193,7 +195,7 @@ class HttpAcceptanceTests(TestCase):
         issue_request = services.create_request(self.users["operator"], pallet.pk, self.line.pk)
         self.client.force_login(self.users["driver"])
         response = self.client.post(
-            reverse("warehouse:request_action", args=[issue_request.pk, "fulfill"]),
+            reverse("swiss_krono_vits:request_action", args=[issue_request.pk, "fulfill"]),
             {"sheet_count": 1},
         )
         self.assertEqual(response.status_code, 200)

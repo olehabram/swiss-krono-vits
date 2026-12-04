@@ -7,7 +7,7 @@
 Редаговані джерела – блоки Mermaid у цьому файлі. Команда `npm run diagrams` перевіряє синтаксис і
 створює SVG та копії `.mmd` у `docs/diagrams/`, використовуючи локальний Mermaid і встановлений
 Chrome. Після зміни цього документа запустіть команду повторно. GitHub також відображає блоки
-безпосередньо у Markdown. Позначення відповідають `warehouse/models.py`, `services.py` та
+безпосередньо у Markdown. Позначення відповідають `swiss_krono_vits/models.py`, `services.py` та
 `rules.py`.
 
 ## Class Diagram – основні сутності
