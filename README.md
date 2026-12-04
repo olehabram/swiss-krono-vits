@@ -131,6 +131,7 @@ npm.cmd run format:check
 - [Інструкція користувача та демонстрація](docs/user-guide.md).
 - [Встановлення, перевірки, копіювання й відновлення](docs/developer.md).
 - [Архітектура](docs/architecture.md) і [Class-, Sequence-, Activity-діаграми](docs/diagrams.md).
+- [Діаграма класів і діаграма прецедентів](docs/uml/README.md).
 - [Результати від 28.11.2026 та обмеження](docs/test-results.md).
 - [SRS](requirements/stage-1.md), [ТЗ](Tech_Zavdannya.md), [backlog](requirements/backlog.md).
 - [Ітерації](Iterations.md) та [дорожня карта](docs/roadmap.md).
