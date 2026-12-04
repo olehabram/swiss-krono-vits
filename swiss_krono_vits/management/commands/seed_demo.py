@@ -5,7 +5,7 @@ from decimal import Decimal
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.core.management.base import BaseCommand, CommandError
-from django.db import transaction
+from django.db import connection, transaction
 
 from swiss_krono_vits import services
 from swiss_krono_vits.models import Location, Pallet
@@ -55,8 +55,25 @@ def ensure_location(code, name, kind):
 class Command(BaseCommand):
     help = "Додати навчальні ролі, місця й палети без зміни наявних даних або паролів."
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--defense",
+            action="store_true",
+            help="Підготувати показ D1, D3, D2 у порожній демонстраційній базі.",
+        )
+
     @transaction.atomic
     def handle(self, *args, **options):
+        if options["defense"]:
+            database = connection.settings_dict["NAME"]
+            if not (
+                database == "demo_swiss_krono_vits"
+                or database.startswith("demo_swiss_krono_vits_")
+                or database == connection.settings_dict["TEST"]["NAME"]
+            ):
+                raise CommandError("Для показу оберіть окрему базу demo_swiss_krono_vits.")
+            if Pallet.objects.exists() or Location.objects.exists():
+                raise CommandError("Для нового показу потрібна база без наявних палет і місць.")
         users = ensure_users()
         temporary = Location.objects.filter(kind=Location.Kind.TEMP).first()
         if temporary is None:
@@ -78,6 +95,9 @@ class Command(BaseCommand):
             ("DEMO-4405", Pallet.Position.TOP, 800, "requested"),
             ("DEMO-4406", Pallet.Position.BOTTOM, 600, "cancelled"),
         )
+        if options["defense"]:
+            # D1 creates 4420 in the UI. D3 starts with 4421 already received in TEMP.
+            samples = (("4421", Pallet.Position.TOP, 400, "temporary"),)
         created_count = 0
         for number, position, sheet_count, target in samples:
             if Pallet.objects.filter(number=number).exists():

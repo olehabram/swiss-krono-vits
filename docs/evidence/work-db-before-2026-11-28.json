@@ -1,0 +1,28 @@
+{
+  "python": "3.15.2",
+  "windows": "10.0.26300",
+  "django": "6.1.3",
+  "psycopg": "3.3.8",
+  "database": "swiss_krono_vits",
+  "test_database": "test_swiss_krono_vits",
+  "tables": {
+    "pallet": {
+      "count": 7,
+      "sha256": "3124f784892727504173195e75a5ccd5214b05743ee9040a9963aa769862b134"
+    },
+    "location": {
+      "count": 8,
+      "sha256": "1e9b1ea9f2522c95598456440ade2a2d2d98880ae9307100301db00ea72ab272"
+    },
+    "issuerequest": {
+      "count": 3,
+      "sha256": "30404cda9a23d8143861a0ca05d046e2e45fa6c6735ea07c81b786bda747508e"
+    },
+    "operation": {
+      "count": 6,
+      "sha256": "180edb4adb831096e697d8e75d4d18ecf91f409321103d39c591b56cdf9825ef"
+    }
+  },
+  "postgresql": "18.6",
+  "qa_databases": ["load_swiss_krono_vits", "test_swiss_krono_vits"]
+}

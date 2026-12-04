@@ -10,6 +10,8 @@ __pycache__/
 .coverage
 htmlcov/
 *.log
+!docs/evidence/baseline-*-2026-11-28.log
+!docs/evidence/final-*-2026-11-28.log
 backups/
 local/
 staticfiles/

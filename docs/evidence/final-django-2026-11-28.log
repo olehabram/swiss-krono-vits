@@ -1,0 +1,77 @@
+Started 2026-11-28T00:11:26+02:00
+Command: .\.venv\Scripts\python.exe manage.py test --keepdb --noinput -v 2
+Found 53 test(s).
+Using existing test database for alias 'default' ('test_swiss_krono_vits')...
+
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, sessions, swiss_krono_vits
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  No migrations to apply.
+System check identified no issues (0 silenced).
+test_d1_d3_d2 (swiss_krono_vits.tests.test_defense_demo.DefenseDemoTests.test_d1_d3_d2) ... ok
+test_seed_does_not_take_over_existing_unrelated_account (swiss_krono_vits.tests.test_demo.DemoDataTests.test_seed_does_not_take_over_existing_unrelated_account) ... ok
+test_seed_is_idempotent_and_preserves_passwords_and_completed_movement (swiss_krono_vits.tests.test_demo.DemoDataTests.test_seed_is_idempotent_and_preserves_passwords_and_completed_movement) ... ok
+test_seed_preserves_existing_user_pallet_number (swiss_krono_vits.tests.test_demo.DemoDataTests.test_seed_preserves_existing_user_pallet_number) ... ok
+test_all_direct_actions_enforce_roles (swiss_krono_vits.tests.test_http.HttpAcceptanceTests.test_all_direct_actions_enforce_roles) ... ok
+test_csrf_and_anonymous_and_no_role_access (swiss_krono_vits.tests.test_http.HttpAcceptanceTests.test_csrf_and_anonymous_and_no_role_access) ... ok
+test_get_actions_do_not_mutate (swiss_krono_vits.tests.test_http.HttpAcceptanceTests.test_get_actions_do_not_mutate) ... ok
+test_minimum_draft_fields_and_inline_validation (swiss_krono_vits.tests.test_http.HttpAcceptanceTests.test_minimum_draft_fields_and_inline_validation) ... ok
+test_partial_issue_post_is_rejected (swiss_krono_vits.tests.test_http.HttpAcceptanceTests.test_partial_issue_post_is_rejected) ... ok
+test_partial_request_fulfillment_post_leaves_request_and_pallet_unchanged (swiss_krono_vits.tests.test_http.HttpAcceptanceTests.test_partial_request_fulfillment_post_leaves_request_and_pallet_unchanged) ... ok
+test_three_role_full_journey_and_print_does_not_confirm (swiss_krono_vits.tests.test_http.HttpAcceptanceTests.test_three_role_full_journey_and_print_does_not_confirm) ... ok
+test_totals_cover_all_pages_and_stock_excludes_drafts (swiss_krono_vits.tests.test_http.HttpAcceptanceTests.test_totals_cover_all_pages_and_stock_excludes_drafts) ... ok
+test_confirmed_label_matches_card_and_keeps_physical_confirmation_separate (swiss_krono_vits.tests.test_requirements.RequirementCoverageTests.test_confirmed_label_matches_card_and_keeps_physical_confirmation_separate) ... ok
+test_missing_each_analysis_prevents_confirmation (swiss_krono_vits.tests.test_requirements.RequirementCoverageTests.test_missing_each_analysis_prevents_confirmation) ... ok
+test_request_actions_require_driver_or_author_at_http_boundary (swiss_krono_vits.tests.test_requirements.RequirementCoverageTests.test_request_actions_require_driver_or_author_at_http_boundary) ... ok
+test_search_filters_and_stock_totals_for_all_states (swiss_krono_vits.tests.test_requirements.RequirementCoverageTests.test_search_filters_and_stock_totals_for_all_states) ... ok
+test_accepted_card_is_immutable_and_only_unlinked_draft_is_deletable (swiss_krono_vits.tests.test_services.MovementTests.test_accepted_card_is_immutable_and_only_unlinked_draft_is_deletable) ... ok
+test_direct_issue_needs_no_rack_or_flip_and_temporary_zone_holds_many (swiss_krono_vits.tests.test_services.MovementTests.test_direct_issue_needs_no_rack_or_flip_and_temporary_zone_holds_many) ... ok
+test_flip_records_fact_without_movement_or_unapproved_ordering (swiss_krono_vits.tests.test_services.MovementTests.test_flip_records_fact_without_movement_or_unapproved_ordering) ... ok
+test_history_failure_rolls_back_move_and_receive (swiss_krono_vits.tests.test_services.MovementTests.test_history_failure_rolls_back_move_and_receive) ... ok
+test_invalid_transitions_and_partial_issue_leave_state_and_history_unchanged (swiss_krono_vits.tests.test_services.MovementTests.test_invalid_transitions_and_partial_issue_leave_state_and_history_unchanged) ... ok
+test_issue_and_receive_recheck_current_confirmations (swiss_krono_vits.tests.test_services.MovementTests.test_issue_and_receive_recheck_current_confirmations) ... ok
+test_occupied_slot_is_rejected_and_unique_constraint_enforces_capacity (swiss_krono_vits.tests.test_services.MovementTests.test_occupied_slot_is_rejected_and_unique_constraint_enforces_capacity) ... ok
+test_receive_place_move_and_issue_whole_pallet_preserve_history (swiss_krono_vits.tests.test_services.MovementTests.test_receive_place_move_and_issue_whole_pallet_preserve_history) ... ok
+test_changed_analysis_or_unit_resets_both_confirmations (swiss_krono_vits.tests.test_services.PreparationTests.test_changed_analysis_or_unit_resets_both_confirmations) ... ok
+test_confirmations_are_separate_and_capture_actor_and_time (swiss_krono_vits.tests.test_services.PreparationTests.test_confirmations_are_separate_and_capture_actor_and_time) ... ok
+test_incomplete_and_nonfinite_analyses_cannot_be_confirmed (swiss_krono_vits.tests.test_services.PreparationTests.test_incomplete_and_nonfinite_analyses_cannot_be_confirmed) ... ok
+test_minimal_draft_unique_number_and_positive_integer_sheet_count (swiss_krono_vits.tests.test_services.PreparationTests.test_minimal_draft_unique_number_and_positive_integer_sheet_count) ... ok
+test_other_printed_edit_resets_only_label_and_semantic_noop_preserves_confirmations (swiss_krono_vits.tests.test_services.PreparationTests.test_other_printed_edit_resets_only_label_and_semantic_noop_preserves_confirmations) ... ok
+test_service_roles_do_not_implicitly_allow_superuser (swiss_krono_vits.tests.test_services.PreparationTests.test_service_roles_do_not_implicitly_allow_superuser) ... ok
+test_stale_edit_and_confirmations_fail_without_overwriting_new_data (swiss_krono_vits.tests.test_services.PreparationTests.test_stale_edit_and_confirmations_fail_without_overwriting_new_data) ... ok
+test_system_fields_are_not_editable (swiss_krono_vits.tests.test_services.PreparationTests.test_system_fields_are_not_editable) ... ok
+test_cancel_own_new_request_has_no_physical_effect_and_cannot_reopen (swiss_krono_vits.tests.test_services.RequestTests.test_cancel_own_new_request_has_no_physical_effect_and_cannot_reopen) ... ok
+test_failure_after_request_status_update_rolls_back_everything (swiss_krono_vits.tests.test_services.RequestTests.test_failure_after_request_status_update_rolls_back_everything) ... ok
+test_request_fulfillment_is_atomic_whole_pallet_issue (swiss_krono_vits.tests.test_services.RequestTests.test_request_fulfillment_is_atomic_whole_pallet_issue) ... ok
+test_request_requires_stock_and_supported_line_and_db_forbids_duplicate (swiss_krono_vits.tests.test_services.RequestTests.test_request_requires_stock_and_supported_line_and_db_forbids_duplicate) ... ok
+test_confirmation_waiting_on_edit_rejects_stale_revision (swiss_krono_vits.tests.test_services.PostgreSQLConcurrencyTests.test_confirmation_waiting_on_edit_rejects_stale_revision) ... ok
+test_direct_issue_cannot_race_past_new_request (swiss_krono_vits.tests.test_services.PostgreSQLConcurrencyTests.test_direct_issue_cannot_race_past_new_request) ... ok
+test_double_issue_has_one_success (swiss_krono_vits.tests.test_services.PostgreSQLConcurrencyTests.test_double_issue_has_one_success) ... ok
+test_double_receive_has_one_history_entry (swiss_krono_vits.tests.test_services.PostgreSQLConcurrencyTests.test_double_receive_has_one_history_entry) ... ok
+test_duplicate_open_requests_have_one_success (swiss_krono_vits.tests.test_services.PostgreSQLConcurrencyTests.test_duplicate_open_requests_have_one_success) ... ok
+test_fulfill_and_cancel_have_only_one_terminal_transition (swiss_krono_vits.tests.test_services.PostgreSQLConcurrencyTests.test_fulfill_and_cancel_have_only_one_terminal_transition) ... ok
+test_parallel_edit_never_leaves_stale_label_confirmation (swiss_krono_vits.tests.test_services.PostgreSQLConcurrencyTests.test_parallel_edit_never_leaves_stale_label_confirmation) ... ok
+test_two_pallets_cannot_take_same_slot (swiss_krono_vits.tests.test_services.PostgreSQLConcurrencyTests.test_two_pallets_cannot_take_same_slot) ... ok
+test_acceptance_rejects_other_states_and_previously_received_pallet (swiss_krono_vits.tests.test_rules.ReadinessRulesTests.test_acceptance_rejects_other_states_and_previously_received_pallet) ... ok
+test_every_missing_analysis_and_confirmation_is_reported (swiss_krono_vits.tests.test_rules.ReadinessRulesTests.test_every_missing_analysis_and_confirmation_is_reported) ... ok
+test_filled_analyses_do_not_imply_confirmation (swiss_krono_vits.tests.test_rules.ReadinessRulesTests.test_filled_analyses_do_not_imply_confirmation) ... ok
+test_issue_requires_stock_and_cannot_bypass_open_request (swiss_krono_vits.tests.test_rules.ReadinessRulesTests.test_issue_requires_stock_and_cannot_bypass_open_request) ... ok
+test_known_values_are_checked_without_invented_quality_limits (swiss_krono_vits.tests.test_rules.ReadinessRulesTests.test_known_values_are_checked_without_invented_quality_limits) ... ok
+test_only_new_request_can_be_fulfilled (swiss_krono_vits.tests.test_rules.ReadinessRulesTests.test_only_new_request_can_be_fulfilled) ... ok
+test_ready_pallet_can_be_received_without_request (swiss_krono_vits.tests.test_rules.ReadinessRulesTests.test_ready_pallet_can_be_received_without_request) ... ok
+test_stale_lab_or_label_revision_is_not_current (swiss_krono_vits.tests.test_rules.ReadinessRulesTests.test_stale_lab_or_label_revision_is_not_current) ... ok
+test_unknown_operation_is_rejected (swiss_krono_vits.tests.test_rules.ReadinessRulesTests.test_unknown_operation_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 7.200s
+
+OK
+Preserving test database for alias 'default' ('test_swiss_krono_vits')...
+
+
+Exit code 0
+Finished 2026-11-28T00:11:34+02:00
