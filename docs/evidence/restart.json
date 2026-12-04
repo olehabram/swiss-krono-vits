@@ -1,0 +1,54 @@
+{
+  "check": "owned_django_server_restart",
+  "database": "swiss_krono_vits",
+  "port": 8002,
+  "read_only": true,
+  "server_processes_distinct": true,
+  "before": {
+    "http_status": 200,
+    "server_pid": 19564,
+    "elapsed_seconds": 1.332,
+    "tables": {
+      "warehouse_issuerequest": {
+        "rows": 3,
+        "sha256": "240de9d2f7261c986196e40f41dd5633e0735012f33677c8116ab227503f9b71"
+      },
+      "warehouse_location": {
+        "rows": 8,
+        "sha256": "ff1d8d217ed0bbacc032c55c65f33a526b77d3ce03f383762332acb84134774d"
+      },
+      "warehouse_operation": {
+        "rows": 6,
+        "sha256": "0d13f357b6cd1b7004051dd45256403a9472e176c311efb26a4897965d41e136"
+      },
+      "warehouse_pallet": {
+        "rows": 6,
+        "sha256": "42d59cb30623f5b1691d65c71fa03188c76bd76a33daedb00dc2e45cf702c1dd"
+      }
+    }
+  },
+  "after": {
+    "http_status": 200,
+    "server_pid": 6724,
+    "elapsed_seconds": 1.36,
+    "tables": {
+      "warehouse_issuerequest": {
+        "rows": 3,
+        "sha256": "240de9d2f7261c986196e40f41dd5633e0735012f33677c8116ab227503f9b71"
+      },
+      "warehouse_location": {
+        "rows": 8,
+        "sha256": "ff1d8d217ed0bbacc032c55c65f33a526b77d3ce03f383762332acb84134774d"
+      },
+      "warehouse_operation": {
+        "rows": 6,
+        "sha256": "0d13f357b6cd1b7004051dd45256403a9472e176c311efb26a4897965d41e136"
+      },
+      "warehouse_pallet": {
+        "rows": 6,
+        "sha256": "42d59cb30623f5b1691d65c71fa03188c76bd76a33daedb00dc2e45cf702c1dd"
+      }
+    }
+  },
+  "data_unchanged": true
+}

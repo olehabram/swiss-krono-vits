@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Діаграми системи складського обліку</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f6f8;
+        color: #202b33;
+        font:
+          16px/1.6 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        max-width: 1500px;
+        margin: auto;
+        padding: 32px;
+      }
+      header {
+        border-bottom: 4px solid #c92d32;
+      }
+      h1 {
+        font-size: 30px;
+        margin: 0 0 12px;
+        line-height: 1.3;
+      }
+      h2 {
+        font-size: 21px;
+        margin: 0;
+      }
+      p {
+        margin: 10px 0;
+      }
+      a {
+        color: #a8262c;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-top: 20px;
+      }
+      section {
+        margin: 0 0 36px;
+        background: white;
+        border: 1px solid #dce2e7;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .heading {
+        padding: 24px;
+      }
+      .heading p {
+        color: #64737e;
+        font-size: 14px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 24px;
+        background: #f9fafb;
+        border-block: 1px solid #e2e7eb;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+      }
+      input {
+        width: 180px;
+        accent-color: #c92d32;
+      }
+      output {
+        min-width: 48px;
+        font-variant-numeric: tabular-nums;
+      }
+      button {
+        font: inherit;
+        font-size: 13px;
+        background: white;
+        padding: 5px 11px;
+        border: 1px solid #b8c5cf;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .controls a {
+        font-size: 13px;
+      }
+      .viewport {
+        overflow: auto;
+        max-height: 850px;
+        padding: 30px;
+        background: white;
+      }
+      .viewport img {
+        display: block;
+        max-width: none;
+        height: auto;
+      }
+      .hint {
+        padding: 12px 24px;
+        font-size: 13px;
+        color: #697985;
+        border-top: 1px solid #e7ebee;
+      }
+      footer {
+        font-size: 13px;
+        color: #64737e;
+        padding-top: 0;
+      }
+      :focus-visible {
+        outline: 3px solid #d9969a;
+        outline-offset: 4px;
+      }
+      @media (max-width: 650px) {
+        header,
+        main,
+        footer {
+          padding: 20px;
+        }
+        .controls {
+          gap: 10px;
+        }
+        .viewport {
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Система обліку складських операцій</h1>
+      <p>Діаграми реалізованої моделі, виконання заявки та шляху палети від чернетки до видачі.</p>
+      <p>Ця сторінка та SVG-файли працюють локально без інтернету.</p>
+      <nav aria-label="Діаграми">
+        <a href="#class">Класи</a>
+        <a href="#sequence">Виконання заявки</a>
+        <a href="#activity">Процес обліку</a>
+        <a href="../diagrams.md">Джерела й пояснення</a>
+      </nav>
+    </header>
+    <main>
+      <section id="class">
+        <div class="heading">
+          <h2>Class Diagram – основні сутності</h2>
+          <p>Палети, місця, заявки, історія, користувачі та взаємодія правил із сервісами.</p>
+        </div>
+        <div class="controls">
+          <label
+            >Масштаб <input type="range" min="25" max="150" step="5" value="75" />
+            <output>75%</output></label
+          >
+          <button type="button" data-fit>Умістити за шириною</button>
+          <a href="class.svg" target="_blank" rel="noopener">Відкрити SVG</a>
+          <a href="class.svg" download>Зберегти SVG</a>
+          <a href="class.mmd" download>Джерело Mermaid</a>
+        </div>
+        <div class="viewport" tabindex="0" aria-label="Діаграма класів із прокручуванням">
+          <img src="class.svg" alt="Діаграма класів системи складського обліку" />
+        </div>
+        <div class="hint">
+          Для дрібного тексту збільште масштаб. Діаграму можна прокручувати в обох напрямках.
+        </div>
+      </section>
+      <section id="sequence">
+        <div class="heading">
+          <h2>Sequence Diagram – виконання заявки</h2>
+          <p>Перевірка прав, блокування рядків, повторна валідація та атомарна видача палети.</p>
+        </div>
+        <div class="controls">
+          <label
+            >Масштаб <input type="range" min="25" max="150" step="5" value="100" />
+            <output>100%</output></label
+          >
+          <button type="button" data-fit>Умістити за шириною</button>
+          <a href="sequence.svg" target="_blank" rel="noopener">Відкрити SVG</a>
+          <a href="sequence.svg" download>Зберегти SVG</a>
+          <a href="sequence.mmd" download>Джерело Mermaid</a>
+        </div>
+        <div class="viewport" tabindex="0" aria-label="Діаграма послідовності із прокручуванням">
+          <img src="sequence.svg" alt="Послідовність виконання заявки на видачу палети" />
+        </div>
+        <div class="hint">
+          Гілки відмови завершуються відкатом. Успіх повідомляється лише після COMMIT.
+        </div>
+      </section>
+      <section id="activity">
+        <div class="heading">
+          <h2>Activity Diagram – від чернетки до видачі</h2>
+          <p>Окремі підтвердження аналізів і бірки, складські дії, заявка та пряма видача.</p>
+        </div>
+        <div class="controls">
+          <label
+            >Масштаб <input type="range" min="25" max="150" step="5" value="100" />
+            <output>100%</output></label
+          >
+          <button type="button" data-fit>Умістити за шириною</button>
+          <a href="activity.svg" target="_blank" rel="noopener">Відкрити SVG</a>
+          <a href="activity.svg" download>Зберегти SVG</a>
+          <a href="activity.mmd" download>Джерело Mermaid</a>
+        </div>
+        <div class="viewport" tabindex="0" aria-label="Діаграма діяльності із прокручуванням">
+          <img src="activity.svg" alt="Процес обліку палети від створення чернетки до видачі" />
+        </div>
+        <div class="hint">
+          Переворот «низу» є незалежною інформаційною подією й не блокує видачу.
+        </div>
+      </section>
+    </main>
+    <footer>
+      Редагуйте <a href="../diagrams.md">docs/diagrams.md</a> та виконайте
+      <code>npm run diagrams</code>, щоб оновити SVG і копії джерел .mmd. Діаграми відображають
+      програмну реалізацію, а не невідомі виробничі нормативи.
+    </footer>
+    <script>
+      document.querySelectorAll("section").forEach((section) => {
+        const image = section.querySelector("img");
+        const slider = section.querySelector("input");
+        const output = section.querySelector("output");
+        const viewport = section.querySelector(".viewport");
+        const resize = () => {
+          image.style.width = `${(image.naturalWidth * Number(slider.value)) / 100}px`;
+          output.value = `${slider.value}%`;
+        };
+        slider.addEventListener("input", resize);
+        image.addEventListener("load", resize);
+        if (image.complete) resize();
+        section.querySelector("[data-fit]").addEventListener("click", () => {
+          const available = viewport.clientWidth - 60;
+          slider.value = Math.max(
+            25,
+            Math.min(150, Math.floor((available / image.naturalWidth) * 20) * 5),
+          );
+          resize();
+        });
+      });
+    </script>
+  </body>
+</html>

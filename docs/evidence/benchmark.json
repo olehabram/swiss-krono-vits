@@ -1,0 +1,1231 @@
+{
+  "base_url": "http://127.0.0.1:8001",
+  "browser": "Chrome 156.0.8078.80",
+  "browser_mode": "headless",
+  "viewport": "1366x768",
+  "operating_system": "Windows_NT 10.0.26300 x64",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "logical_cpu_count": 12,
+  "memory_gib": 15.7,
+  "pallet_count": 10000,
+  "concurrent_users": 10,
+  "method": "Before click to visible expected result plus two requestAnimationFrame callbacks",
+  "limitation": "Local loopback and headless rendering; not a physical-display or LAN latency measurement",
+  "search": {
+    "count": 100,
+    "p95_ms": 642.0235000000002,
+    "max_ms": 756.5221000000001,
+    "mean_ms": 571.7210569999999,
+    "under_2000ms_percent": 100
+  },
+  "detail": {
+    "count": 100,
+    "p95_ms": 773.6680999999999,
+    "max_ms": 835.2065999999995,
+    "mean_ms": 578.0158569999999,
+    "under_2000ms_percent": 100
+  },
+  "samples": [
+    {
+      "kind": "search",
+      "user": 1,
+      "round": 0,
+      "milliseconds": 539.3917000000006
+    },
+    {
+      "kind": "search",
+      "user": 2,
+      "round": 0,
+      "milliseconds": 547.1551999999997
+    },
+    {
+      "kind": "search",
+      "user": 10,
+      "round": 0,
+      "milliseconds": 540.2473
+    },
+    {
+      "kind": "search",
+      "user": 3,
+      "round": 0,
+      "milliseconds": 547.4238
+    },
+    {
+      "kind": "search",
+      "user": 5,
+      "round": 0,
+      "milliseconds": 547.6634999999997
+    },
+    {
+      "kind": "search",
+      "user": 8,
+      "round": 0,
+      "milliseconds": 573.0859
+    },
+    {
+      "kind": "search",
+      "user": 6,
+      "round": 0,
+      "milliseconds": 575.3663999999999
+    },
+    {
+      "kind": "search",
+      "user": 7,
+      "round": 0,
+      "milliseconds": 646.1323999999995
+    },
+    {
+      "kind": "search",
+      "user": 9,
+      "round": 0,
+      "milliseconds": 642.0235000000002
+    },
+    {
+      "kind": "search",
+      "user": 4,
+      "round": 0,
+      "milliseconds": 635.6686000000004
+    },
+    {
+      "kind": "detail",
+      "user": 10,
+      "round": 0,
+      "milliseconds": 512.6512999999995
+    },
+    {
+      "kind": "detail",
+      "user": 3,
+      "round": 0,
+      "milliseconds": 512.7712999999994
+    },
+    {
+      "kind": "detail",
+      "user": 5,
+      "round": 0,
+      "milliseconds": 512.8698000000004
+    },
+    {
+      "kind": "detail",
+      "user": 2,
+      "round": 0,
+      "milliseconds": 514.3343999999997
+    },
+    {
+      "kind": "detail",
+      "user": 1,
+      "round": 0,
+      "milliseconds": 633.1295
+    },
+    {
+      "kind": "detail",
+      "user": 6,
+      "round": 0,
+      "milliseconds": 588.1185000000005
+    },
+    {
+      "kind": "detail",
+      "user": 8,
+      "round": 0,
+      "milliseconds": 591.2244999999994
+    },
+    {
+      "kind": "detail",
+      "user": 7,
+      "round": 0,
+      "milliseconds": 773.6680999999999
+    },
+    {
+      "kind": "detail",
+      "user": 9,
+      "round": 0,
+      "milliseconds": 774.2517000000007
+    },
+    {
+      "kind": "detail",
+      "user": 4,
+      "round": 0,
+      "milliseconds": 774.2127
+    },
+    {
+      "kind": "search",
+      "user": 3,
+      "round": 1,
+      "milliseconds": 435.9267999999993
+    },
+    {
+      "kind": "search",
+      "user": 6,
+      "round": 1,
+      "milliseconds": 425.5532999999996
+    },
+    {
+      "kind": "search",
+      "user": 2,
+      "round": 1,
+      "milliseconds": 481.5739000000003
+    },
+    {
+      "kind": "search",
+      "user": 7,
+      "round": 1,
+      "milliseconds": 486.8307999999997
+    },
+    {
+      "kind": "search",
+      "user": 8,
+      "round": 1,
+      "milliseconds": 485.1781000000001
+    },
+    {
+      "kind": "search",
+      "user": 5,
+      "round": 1,
+      "milliseconds": 486.58479999999963
+    },
+    {
+      "kind": "search",
+      "user": 1,
+      "round": 1,
+      "milliseconds": 498.54219999999987
+    },
+    {
+      "kind": "search",
+      "user": 10,
+      "round": 1,
+      "milliseconds": 504.4985999999999
+    },
+    {
+      "kind": "search",
+      "user": 9,
+      "round": 1,
+      "milliseconds": 504.3762999999999
+    },
+    {
+      "kind": "search",
+      "user": 4,
+      "round": 1,
+      "milliseconds": 598.5414000000001
+    },
+    {
+      "kind": "detail",
+      "user": 8,
+      "round": 1,
+      "milliseconds": 446.14760000000024
+    },
+    {
+      "kind": "detail",
+      "user": 7,
+      "round": 1,
+      "milliseconds": 470.02310000000034
+    },
+    {
+      "kind": "detail",
+      "user": 1,
+      "round": 1,
+      "milliseconds": 467.8247000000001
+    },
+    {
+      "kind": "detail",
+      "user": 6,
+      "round": 1,
+      "milliseconds": 528.9321
+    },
+    {
+      "kind": "detail",
+      "user": 3,
+      "round": 1,
+      "milliseconds": 530.7539000000006
+    },
+    {
+      "kind": "detail",
+      "user": 5,
+      "round": 1,
+      "milliseconds": 512.0823
+    },
+    {
+      "kind": "detail",
+      "user": 10,
+      "round": 1,
+      "milliseconds": 675.1880000000001
+    },
+    {
+      "kind": "detail",
+      "user": 2,
+      "round": 1,
+      "milliseconds": 730.3886999999995
+    },
+    {
+      "kind": "detail",
+      "user": 9,
+      "round": 1,
+      "milliseconds": 689.9732000000004
+    },
+    {
+      "kind": "detail",
+      "user": 4,
+      "round": 1,
+      "milliseconds": 668.1178
+    },
+    {
+      "kind": "search",
+      "user": 8,
+      "round": 2,
+      "milliseconds": 427.7510000000002
+    },
+    {
+      "kind": "search",
+      "user": 2,
+      "round": 2,
+      "milliseconds": 483.64909999999963
+    },
+    {
+      "kind": "search",
+      "user": 6,
+      "round": 2,
+      "milliseconds": 486.1767
+    },
+    {
+      "kind": "search",
+      "user": 7,
+      "round": 2,
+      "milliseconds": 481.4250999999995
+    },
+    {
+      "kind": "search",
+      "user": 5,
+      "round": 2,
+      "milliseconds": 499.2606000000005
+    },
+    {
+      "kind": "search",
+      "user": 1,
+      "round": 2,
+      "milliseconds": 505.2479000000003
+    },
+    {
+      "kind": "search",
+      "user": 3,
+      "round": 2,
+      "milliseconds": 516.8557000000001
+    },
+    {
+      "kind": "search",
+      "user": 9,
+      "round": 2,
+      "milliseconds": 601.6493
+    },
+    {
+      "kind": "search",
+      "user": 4,
+      "round": 2,
+      "milliseconds": 618.5538999999999
+    },
+    {
+      "kind": "search",
+      "user": 10,
+      "round": 2,
+      "milliseconds": 756.5221000000001
+    },
+    {
+      "kind": "detail",
+      "user": 8,
+      "round": 2,
+      "milliseconds": 494.6765999999998
+    },
+    {
+      "kind": "detail",
+      "user": 2,
+      "round": 2,
+      "milliseconds": 443.47020000000066
+    },
+    {
+      "kind": "detail",
+      "user": 7,
+      "round": 2,
+      "milliseconds": 438.8703999999998
+    },
+    {
+      "kind": "detail",
+      "user": 6,
+      "round": 2,
+      "milliseconds": 480.2406000000001
+    },
+    {
+      "kind": "detail",
+      "user": 1,
+      "round": 2,
+      "milliseconds": 466.8671000000004
+    },
+    {
+      "kind": "detail",
+      "user": 5,
+      "round": 2,
+      "milliseconds": 467.39840000000004
+    },
+    {
+      "kind": "detail",
+      "user": 3,
+      "round": 2,
+      "milliseconds": 815.2865000000002
+    },
+    {
+      "kind": "detail",
+      "user": 9,
+      "round": 2,
+      "milliseconds": 727.4303
+    },
+    {
+      "kind": "detail",
+      "user": 4,
+      "round": 2,
+      "milliseconds": 746.7790999999997
+    },
+    {
+      "kind": "detail",
+      "user": 10,
+      "round": 2,
+      "milliseconds": 655.1614
+    },
+    {
+      "kind": "search",
+      "user": 4,
+      "round": 3,
+      "milliseconds": 608.4975999999988
+    },
+    {
+      "kind": "search",
+      "user": 3,
+      "round": 3,
+      "milliseconds": 629.0663000000004
+    },
+    {
+      "kind": "search",
+      "user": 5,
+      "round": 3,
+      "milliseconds": 626.6918000000005
+    },
+    {
+      "kind": "search",
+      "user": 9,
+      "round": 3,
+      "milliseconds": 619.1113999999998
+    },
+    {
+      "kind": "search",
+      "user": 6,
+      "round": 3,
+      "milliseconds": 626.7325000000001
+    },
+    {
+      "kind": "search",
+      "user": 7,
+      "round": 3,
+      "milliseconds": 626.6581999999999
+    },
+    {
+      "kind": "search",
+      "user": 10,
+      "round": 3,
+      "milliseconds": 606.0450999999994
+    },
+    {
+      "kind": "search",
+      "user": 2,
+      "round": 3,
+      "milliseconds": 622.4806000000008
+    },
+    {
+      "kind": "search",
+      "user": 8,
+      "round": 3,
+      "milliseconds": 621.0228000000006
+    },
+    {
+      "kind": "search",
+      "user": 1,
+      "round": 3,
+      "milliseconds": 628.4138000000003
+    },
+    {
+      "kind": "detail",
+      "user": 4,
+      "round": 3,
+      "milliseconds": 533.6437000000005
+    },
+    {
+      "kind": "detail",
+      "user": 3,
+      "round": 3,
+      "milliseconds": 517.4782999999989
+    },
+    {
+      "kind": "detail",
+      "user": 1,
+      "round": 3,
+      "milliseconds": 514.8737000000001
+    },
+    {
+      "kind": "detail",
+      "user": 5,
+      "round": 3,
+      "milliseconds": 516.4567999999999
+    },
+    {
+      "kind": "detail",
+      "user": 10,
+      "round": 3,
+      "milliseconds": 552.6124
+    },
+    {
+      "kind": "detail",
+      "user": 6,
+      "round": 3,
+      "milliseconds": 553.0908
+    },
+    {
+      "kind": "detail",
+      "user": 2,
+      "round": 3,
+      "milliseconds": 553.1787000000004
+    },
+    {
+      "kind": "detail",
+      "user": 8,
+      "round": 3,
+      "milliseconds": 553.2627999999986
+    },
+    {
+      "kind": "detail",
+      "user": 9,
+      "round": 3,
+      "milliseconds": 553.6162000000004
+    },
+    {
+      "kind": "detail",
+      "user": 7,
+      "round": 3,
+      "milliseconds": 556.6017000000011
+    },
+    {
+      "kind": "search",
+      "user": 1,
+      "round": 4,
+      "milliseconds": 577.1260000000002
+    },
+    {
+      "kind": "search",
+      "user": 2,
+      "round": 4,
+      "milliseconds": 577.0719000000008
+    },
+    {
+      "kind": "search",
+      "user": 5,
+      "round": 4,
+      "milliseconds": 571.3626999999997
+    },
+    {
+      "kind": "search",
+      "user": 9,
+      "round": 4,
+      "milliseconds": 571.0910000000003
+    },
+    {
+      "kind": "search",
+      "user": 8,
+      "round": 4,
+      "milliseconds": 572.4976000000006
+    },
+    {
+      "kind": "search",
+      "user": 10,
+      "round": 4,
+      "milliseconds": 563.5589
+    },
+    {
+      "kind": "search",
+      "user": 3,
+      "round": 4,
+      "milliseconds": 590.1382999999987
+    },
+    {
+      "kind": "search",
+      "user": 6,
+      "round": 4,
+      "milliseconds": 572.7276000000002
+    },
+    {
+      "kind": "search",
+      "user": 4,
+      "round": 4,
+      "milliseconds": 604.4838999999993
+    },
+    {
+      "kind": "search",
+      "user": 7,
+      "round": 4,
+      "milliseconds": 587.7186000000002
+    },
+    {
+      "kind": "detail",
+      "user": 5,
+      "round": 4,
+      "milliseconds": 519.0361999999986
+    },
+    {
+      "kind": "detail",
+      "user": 1,
+      "round": 4,
+      "milliseconds": 534.3554000000004
+    },
+    {
+      "kind": "detail",
+      "user": 2,
+      "round": 4,
+      "milliseconds": 534.4919000000009
+    },
+    {
+      "kind": "detail",
+      "user": 7,
+      "round": 4,
+      "milliseconds": 517.8016000000007
+    },
+    {
+      "kind": "detail",
+      "user": 6,
+      "round": 4,
+      "milliseconds": 533.4271000000008
+    },
+    {
+      "kind": "detail",
+      "user": 10,
+      "round": 4,
+      "milliseconds": 534.6532000000007
+    },
+    {
+      "kind": "detail",
+      "user": 8,
+      "round": 4,
+      "milliseconds": 534.8478999999988
+    },
+    {
+      "kind": "detail",
+      "user": 9,
+      "round": 4,
+      "milliseconds": 535.1828000000005
+    },
+    {
+      "kind": "detail",
+      "user": 3,
+      "round": 4,
+      "milliseconds": 533.9918999999991
+    },
+    {
+      "kind": "detail",
+      "user": 4,
+      "round": 4,
+      "milliseconds": 603.0280000000002
+    },
+    {
+      "kind": "search",
+      "user": 1,
+      "round": 5,
+      "milliseconds": 604.6203999999998
+    },
+    {
+      "kind": "search",
+      "user": 3,
+      "round": 5,
+      "milliseconds": 606.5350999999991
+    },
+    {
+      "kind": "search",
+      "user": 7,
+      "round": 5,
+      "milliseconds": 606.3804999999993
+    },
+    {
+      "kind": "search",
+      "user": 5,
+      "round": 5,
+      "milliseconds": 607.2791000000016
+    },
+    {
+      "kind": "search",
+      "user": 10,
+      "round": 5,
+      "milliseconds": 599.0959000000003
+    },
+    {
+      "kind": "search",
+      "user": 8,
+      "round": 5,
+      "milliseconds": 607.5401000000002
+    },
+    {
+      "kind": "search",
+      "user": 6,
+      "round": 5,
+      "milliseconds": 609.7566999999999
+    },
+    {
+      "kind": "search",
+      "user": 2,
+      "round": 5,
+      "milliseconds": 610.5117000000009
+    },
+    {
+      "kind": "search",
+      "user": 4,
+      "round": 5,
+      "milliseconds": 637.5259999999998
+    },
+    {
+      "kind": "search",
+      "user": 9,
+      "round": 5,
+      "milliseconds": 617.2522000000008
+    },
+    {
+      "kind": "detail",
+      "user": 1,
+      "round": 5,
+      "milliseconds": 500.83469999999943
+    },
+    {
+      "kind": "detail",
+      "user": 7,
+      "round": 5,
+      "milliseconds": 529.2217999999993
+    },
+    {
+      "kind": "detail",
+      "user": 5,
+      "round": 5,
+      "milliseconds": 528.6605999999992
+    },
+    {
+      "kind": "detail",
+      "user": 10,
+      "round": 5,
+      "milliseconds": 528.7273999999998
+    },
+    {
+      "kind": "detail",
+      "user": 3,
+      "round": 5,
+      "milliseconds": 530.0740000000005
+    },
+    {
+      "kind": "detail",
+      "user": 6,
+      "round": 5,
+      "milliseconds": 527.0846000000001
+    },
+    {
+      "kind": "detail",
+      "user": 2,
+      "round": 5,
+      "milliseconds": 532.7636999999995
+    },
+    {
+      "kind": "detail",
+      "user": 8,
+      "round": 5,
+      "milliseconds": 535.600699999999
+    },
+    {
+      "kind": "detail",
+      "user": 9,
+      "round": 5,
+      "milliseconds": 801.8706000000002
+    },
+    {
+      "kind": "detail",
+      "user": 4,
+      "round": 5,
+      "milliseconds": 835.2065999999995
+    },
+    {
+      "kind": "search",
+      "user": 1,
+      "round": 6,
+      "milliseconds": 552.1116000000002
+    },
+    {
+      "kind": "search",
+      "user": 2,
+      "round": 6,
+      "milliseconds": 551.8690999999999
+    },
+    {
+      "kind": "search",
+      "user": 10,
+      "round": 6,
+      "milliseconds": 537.0964999999997
+    },
+    {
+      "kind": "search",
+      "user": 6,
+      "round": 6,
+      "milliseconds": 544.9638000000014
+    },
+    {
+      "kind": "search",
+      "user": 4,
+      "round": 6,
+      "milliseconds": 563.4951000000001
+    },
+    {
+      "kind": "search",
+      "user": 8,
+      "round": 6,
+      "milliseconds": 558.4179000000004
+    },
+    {
+      "kind": "search",
+      "user": 5,
+      "round": 6,
+      "milliseconds": 558.0811999999987
+    },
+    {
+      "kind": "search",
+      "user": 3,
+      "round": 6,
+      "milliseconds": 558.3109000000004
+    },
+    {
+      "kind": "search",
+      "user": 7,
+      "round": 6,
+      "milliseconds": 557.9869999999992
+    },
+    {
+      "kind": "search",
+      "user": 9,
+      "round": 6,
+      "milliseconds": 553.848
+    },
+    {
+      "kind": "detail",
+      "user": 2,
+      "round": 6,
+      "milliseconds": 516.4213
+    },
+    {
+      "kind": "detail",
+      "user": 10,
+      "round": 6,
+      "milliseconds": 516.4838
+    },
+    {
+      "kind": "detail",
+      "user": 1,
+      "round": 6,
+      "milliseconds": 516.8943999999992
+    },
+    {
+      "kind": "detail",
+      "user": 5,
+      "round": 6,
+      "milliseconds": 499.65550000000076
+    },
+    {
+      "kind": "detail",
+      "user": 3,
+      "round": 6,
+      "milliseconds": 500.35729999999967
+    },
+    {
+      "kind": "detail",
+      "user": 6,
+      "round": 6,
+      "milliseconds": 516.4767999999985
+    },
+    {
+      "kind": "detail",
+      "user": 7,
+      "round": 6,
+      "milliseconds": 545.2883000000002
+    },
+    {
+      "kind": "detail",
+      "user": 4,
+      "round": 6,
+      "milliseconds": 546.5649999999987
+    },
+    {
+      "kind": "detail",
+      "user": 8,
+      "round": 6,
+      "milliseconds": 545.971599999999
+    },
+    {
+      "kind": "detail",
+      "user": 9,
+      "round": 6,
+      "milliseconds": 545.9036999999989
+    },
+    {
+      "kind": "search",
+      "user": 6,
+      "round": 7,
+      "milliseconds": 573.1743000000006
+    },
+    {
+      "kind": "search",
+      "user": 8,
+      "round": 7,
+      "milliseconds": 566.2201999999997
+    },
+    {
+      "kind": "search",
+      "user": 9,
+      "round": 7,
+      "milliseconds": 574.1531000000014
+    },
+    {
+      "kind": "search",
+      "user": 7,
+      "round": 7,
+      "milliseconds": 589.3884999999991
+    },
+    {
+      "kind": "search",
+      "user": 4,
+      "round": 7,
+      "milliseconds": 590.1674000000003
+    },
+    {
+      "kind": "search",
+      "user": 5,
+      "round": 7,
+      "milliseconds": 584.6359000000011
+    },
+    {
+      "kind": "search",
+      "user": 10,
+      "round": 7,
+      "milliseconds": 579.2993999999999
+    },
+    {
+      "kind": "search",
+      "user": 3,
+      "round": 7,
+      "milliseconds": 646.1286
+    },
+    {
+      "kind": "search",
+      "user": 1,
+      "round": 7,
+      "milliseconds": 646.6800999999996
+    },
+    {
+      "kind": "search",
+      "user": 2,
+      "round": 7,
+      "milliseconds": 645.6761999999999
+    },
+    {
+      "kind": "detail",
+      "user": 9,
+      "round": 7,
+      "milliseconds": 529.2890000000007
+    },
+    {
+      "kind": "detail",
+      "user": 8,
+      "round": 7,
+      "milliseconds": 554.4229999999989
+    },
+    {
+      "kind": "detail",
+      "user": 7,
+      "round": 7,
+      "milliseconds": 539.5920999999998
+    },
+    {
+      "kind": "detail",
+      "user": 4,
+      "round": 7,
+      "milliseconds": 539.6191000000017
+    },
+    {
+      "kind": "detail",
+      "user": 10,
+      "round": 7,
+      "milliseconds": 536.2895000000008
+    },
+    {
+      "kind": "detail",
+      "user": 5,
+      "round": 7,
+      "milliseconds": 539.6951000000008
+    },
+    {
+      "kind": "detail",
+      "user": 6,
+      "round": 7,
+      "milliseconds": 556.6471999999994
+    },
+    {
+      "kind": "detail",
+      "user": 1,
+      "round": 7,
+      "milliseconds": 767.5650000000005
+    },
+    {
+      "kind": "detail",
+      "user": 3,
+      "round": 7,
+      "milliseconds": 768.0172999999995
+    },
+    {
+      "kind": "detail",
+      "user": 2,
+      "round": 7,
+      "milliseconds": 766.2542000000012
+    },
+    {
+      "kind": "search",
+      "user": 1,
+      "round": 8,
+      "milliseconds": 576.9756000000016
+    },
+    {
+      "kind": "search",
+      "user": 6,
+      "round": 8,
+      "milliseconds": 575.9605999999985
+    },
+    {
+      "kind": "search",
+      "user": 10,
+      "round": 8,
+      "milliseconds": 557.5442000000003
+    },
+    {
+      "kind": "search",
+      "user": 5,
+      "round": 8,
+      "milliseconds": 593.2151999999987
+    },
+    {
+      "kind": "search",
+      "user": 3,
+      "round": 8,
+      "milliseconds": 592.0668000000005
+    },
+    {
+      "kind": "search",
+      "user": 2,
+      "round": 8,
+      "milliseconds": 592.2294000000002
+    },
+    {
+      "kind": "search",
+      "user": 8,
+      "round": 8,
+      "milliseconds": 588.0125000000007
+    },
+    {
+      "kind": "search",
+      "user": 9,
+      "round": 8,
+      "milliseconds": 578.1706000000013
+    },
+    {
+      "kind": "search",
+      "user": 7,
+      "round": 8,
+      "milliseconds": 593.400999999998
+    },
+    {
+      "kind": "search",
+      "user": 4,
+      "round": 8,
+      "milliseconds": 594.9428000000007
+    },
+    {
+      "kind": "detail",
+      "user": 6,
+      "round": 8,
+      "milliseconds": 620.8444999999992
+    },
+    {
+      "kind": "detail",
+      "user": 10,
+      "round": 8,
+      "milliseconds": 620.195499999998
+    },
+    {
+      "kind": "detail",
+      "user": 1,
+      "round": 8,
+      "milliseconds": 643.6635000000024
+    },
+    {
+      "kind": "detail",
+      "user": 3,
+      "round": 8,
+      "milliseconds": 644.5839999999989
+    },
+    {
+      "kind": "detail",
+      "user": 5,
+      "round": 8,
+      "milliseconds": 645.0371000000014
+    },
+    {
+      "kind": "detail",
+      "user": 9,
+      "round": 8,
+      "milliseconds": 643.7963999999993
+    },
+    {
+      "kind": "detail",
+      "user": 2,
+      "round": 8,
+      "milliseconds": 645.0694000000003
+    },
+    {
+      "kind": "detail",
+      "user": 7,
+      "round": 8,
+      "milliseconds": 645.5738999999994
+    },
+    {
+      "kind": "detail",
+      "user": 4,
+      "round": 8,
+      "milliseconds": 646.143
+    },
+    {
+      "kind": "detail",
+      "user": 8,
+      "round": 8,
+      "milliseconds": 715.2613999999994
+    },
+    {
+      "kind": "search",
+      "user": 2,
+      "round": 9,
+      "milliseconds": 519.0877
+    },
+    {
+      "kind": "search",
+      "user": 5,
+      "round": 9,
+      "milliseconds": 533.2144999999982
+    },
+    {
+      "kind": "search",
+      "user": 1,
+      "round": 9,
+      "milliseconds": 534.8286000000007
+    },
+    {
+      "kind": "search",
+      "user": 9,
+      "round": 9,
+      "milliseconds": 534.8189999999995
+    },
+    {
+      "kind": "search",
+      "user": 7,
+      "round": 9,
+      "milliseconds": 565.200499999999
+    },
+    {
+      "kind": "search",
+      "user": 8,
+      "round": 9,
+      "milliseconds": 573.8125999999975
+    },
+    {
+      "kind": "search",
+      "user": 6,
+      "round": 9,
+      "milliseconds": 573.8152999999984
+    },
+    {
+      "kind": "search",
+      "user": 4,
+      "round": 9,
+      "milliseconds": 603.4663
+    },
+    {
+      "kind": "search",
+      "user": 3,
+      "round": 9,
+      "milliseconds": 597.7187999999987
+    },
+    {
+      "kind": "search",
+      "user": 10,
+      "round": 9,
+      "milliseconds": 574.0686999999998
+    },
+    {
+      "kind": "detail",
+      "user": 2,
+      "round": 9,
+      "milliseconds": 416.70780000000013
+    },
+    {
+      "kind": "detail",
+      "user": 9,
+      "round": 9,
+      "milliseconds": 450.0152999999991
+    },
+    {
+      "kind": "detail",
+      "user": 1,
+      "round": 9,
+      "milliseconds": 451.3732999999993
+    },
+    {
+      "kind": "detail",
+      "user": 7,
+      "round": 9,
+      "milliseconds": 601.929500000002
+    },
+    {
+      "kind": "detail",
+      "user": 5,
+      "round": 9,
+      "milliseconds": 634.3476999999984
+    },
+    {
+      "kind": "detail",
+      "user": 8,
+      "round": 9,
+      "milliseconds": 617.3499000000011
+    },
+    {
+      "kind": "detail",
+      "user": 6,
+      "round": 9,
+      "milliseconds": 633.0337
+    },
+    {
+      "kind": "detail",
+      "user": 3,
+      "round": 9,
+      "milliseconds": 632.8489000000009
+    },
+    {
+      "kind": "detail",
+      "user": 4,
+      "round": 9,
+      "milliseconds": 633.9555
+    },
+    {
+      "kind": "detail",
+      "user": 10,
+      "round": 9,
+      "milliseconds": 633.9265999999989
+    }
+  ],
+  "target_met": true
+}

@@ -1,0 +1,39 @@
+sequenceDiagram
+    actor Driver as Водій
+    participant View as request_action
+    participant Service as fulfill_request / _issue
+    participant Rules as readiness_reasons
+    participant DB as PostgreSQL
+
+    Driver->>View: POST виконати заявку + CSRF
+    View->>View: Перевірити сесію й роль водія
+    View->>Service: fulfill_request(actor, request_id)
+    Service->>Service: Повторно перевірити роль
+    Service->>DB: BEGIN – прочитати pallet_id заявки
+    Service->>DB: SELECT палета FOR UPDATE
+    Service->>DB: SELECT заявка FOR UPDATE
+    Note over Service,DB: Однаковий порядок замків для виконання та скасування
+    Service->>Service: Перевірити статус new після очікування замка
+    Service->>DB: Прочитати відкриту заявку палети під замком
+    Service->>Rules: Стан stock, аналізи, бірка, статус заявки
+    Rules-->>Service: Усі причини відмови або порожній перелік
+    alt Є причина відмови
+        Service->>DB: ROLLBACK
+        Service-->>View: ValidationError
+        View-->>Driver: Зрозумілі причини – дані не змінені
+    else Усі перевірки пройдено
+        Service->>DB: SELECT лінія №3/4/8 FOR UPDATE
+        Service->>DB: Заявка fulfilled, виконавець і час
+        Service->>Service: Палета issued, місце = лінія, slot = NULL
+        Service->>Service: full_clean моделі
+        Service->>DB: Зберегти палету й операцію issue
+        alt Усі записи успішні
+            Service->>DB: COMMIT
+            Service-->>View: Виконана заявка
+            View-->>Driver: Повідомлення про успіх і перенаправлення
+        else Валідація або запис завершились помилкою
+            Service->>DB: ROLLBACK усієї транзакції
+            Service-->>View: Помилка, успіх не повідомляється
+            View-->>Driver: Операцію не підтверджено
+        end
+    end

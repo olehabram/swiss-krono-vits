@@ -2,13 +2,15 @@
   "name": "swiss-krono-vits",
   "version": "1.0.0",
   "private": true,
-  "description": "Local development formatting tools only",
+  "description": "Local development tools for formatting, browser QA and diagrams",
   "scripts": {
+    "diagrams": "node scripts/render_diagrams.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
+    "mermaid": "12.3.0",
     "prettier": "3.9.10"
   }
 }

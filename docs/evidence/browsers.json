@@ -1,0 +1,40 @@
+{
+  "base_url": "http://127.0.0.1:8001",
+  "viewport": "1366x768",
+  "results": [
+    {
+      "channel": "chrome",
+      "passed": true,
+      "steps": [
+        "Actual login with local random QA credentials",
+        "Login screen at 1366×768",
+        "Create minimal draft",
+        "Enter and separately confirm laboratory results",
+        "Final label; print CSS/PDF; separate physical-label confirmation",
+        "Receive, place in 10B, record bottom flip without movement",
+        "Create request; fulfill; verify issued pallet and fulfilled request",
+        "Search; stock excludes issued pallet; logout"
+      ],
+      "errors": [],
+      "version": "156.0.8078.80",
+      "pallet_number": "QA-CHROME-1793914087115"
+    },
+    {
+      "channel": "msedge",
+      "passed": true,
+      "steps": [
+        "Actual login with local random QA credentials",
+        "Login screen at 1366×768",
+        "Create minimal draft",
+        "Enter and separately confirm laboratory results",
+        "Final label; print CSS/PDF; separate physical-label confirmation",
+        "Receive, place in 10B, record bottom flip without movement",
+        "Create request; fulfill; verify issued pallet and fulfilled request",
+        "Search; stock excludes issued pallet; logout"
+      ],
+      "errors": [],
+      "version": "156.0.4314.58",
+      "pallet_number": "QA-MSEDGE-1793914100494"
+    }
+  ]
+}

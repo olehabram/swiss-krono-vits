@@ -1,0 +1,20 @@
+[
+  {
+    "id": "class",
+    "title": "Class Diagram – основні сутності",
+    "width": 2209,
+    "height": 2068
+  },
+  {
+    "id": "sequence",
+    "title": "Sequence Diagram – виконання заявки",
+    "width": 1095,
+    "height": 2253
+  },
+  {
+    "id": "activity",
+    "title": "Activity Diagram – від чернетки до видачі",
+    "width": 696,
+    "height": 4323
+  }
+]
